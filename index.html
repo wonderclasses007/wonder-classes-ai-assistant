@@ -313,7 +313,6 @@ canvas {
 
 const canvas = document.getElementById("canvas");
 const ctx = canvas.getContext("2d");
-
 const templateVideo = document.getElementById("templateVideo");
 
 let generatedBlob = null;
@@ -338,7 +337,6 @@ function startRecording() {
     }
 
     recognition = new SpeechRecognition();
-
     recognition.lang = "en-IN";
     recognition.continuous = true;
     recognition.interimResults = true;
@@ -395,8 +393,7 @@ function extractDetails() {
     );
 
     if (nameMatch) {
-        document.getElementById("student").value =
-            nameMatch[1];
+        document.getElementById("student").value = nameMatch[1];
     }
 
     let dateMatch = text.match(
@@ -404,13 +401,10 @@ function extractDetails() {
     );
 
     if (dateMatch) {
-        document.getElementById("date").value =
-            dateMatch[1];
+        document.getElementById("date").value = dateMatch[1];
     }
 
-    let classMatch = text.match(
-        /class\s*(\d{1,2})/i
-    );
+    let classMatch = text.match(/class\s*(\d{1,2})/i);
 
     if (classMatch) {
         document.getElementById("className").value =
@@ -426,8 +420,7 @@ function extractDetails() {
 
     for (let subject of subjects) {
         if (text.toLowerCase().includes(subject.toLowerCase())) {
-            document.getElementById("subject").value =
-                subject;
+            document.getElementById("subject").value = subject;
             break;
         }
     }
@@ -445,8 +438,7 @@ function extractDetails() {
     );
 
     if (homeworkMatch) {
-        document.getElementById("homework").value =
-            homeworkMatch[1];
+        document.getElementById("homework").value = homeworkMatch[1];
     }
 
     document.getElementById("status").innerText =
@@ -480,7 +472,6 @@ function drawText(text, x, y, size, color, weight) {
     ctx.fillStyle = color || "#172c55";
     ctx.font = (weight || "normal") + " " + size + "px Arial";
     ctx.textBaseline = "middle";
-
     ctx.fillText(text || "", x, y);
 }
 
@@ -497,9 +488,8 @@ function wrapText(text, x, y, maxWidth, lineHeight, size) {
     for (let i = 0; i < words.length; i++) {
 
         const testLine = line + words[i] + " ";
-        const width = ctx.measureText(testLine).width;
 
-        if (width > maxWidth && i > 0) {
+        if (ctx.measureText(testLine).width > maxWidth && i > 0) {
             ctx.fillText(line, x, currentY);
             line = words[i] + " ";
             currentY += lineHeight;
@@ -580,12 +570,12 @@ function drawCard() {
     drawText(getValue("subject"), 940, 452, 22);
 
 
-    // PREVIOUS HOMEWORK STATUS
-    // Moved approximately 4 cm right
+    // HOMEWORK STATUS
+    // Moved 5 cm further right from the previous version
 
     const isDone = getValue("previousStatus") === "done";
 
-    const circleX = 488;
+    const circleX = 677;
     const circleY = 695;
 
     ctx.beginPath();
@@ -600,14 +590,15 @@ function drawCard() {
 
     drawText(
         isDone ? "DONE" : "NOT DONE",
-        516,
+        705,
         695,
         21,
         isDone ? "#168b4b" : "#d83232",
         "bold"
     );
 
-    // Previous homework description remains unchanged
+
+    // PREVIOUS HOMEWORK DESCRIPTION
 
     wrapText(
         getValue("previous"),
@@ -632,27 +623,27 @@ function drawCard() {
 
 
     // CLASS PERFORMANCE
-    // Moved approximately 1 cm left and 1 cm down
+    // Moved 3 cm further down and 1 cm further left
 
     drawPerformanceBar(
         "Academic Performance",
         Number(getValue("academic")),
-        752,
-        888
+        714,
+        1001
     );
 
     drawPerformanceBar(
         "Class Participation",
         Number(getValue("participation")),
-        752,
-        958
+        714,
+        1071
     );
 
     drawPerformanceBar(
         "Behaviour & Discipline",
         Number(getValue("behaviour")),
-        752,
-        1028
+        714,
+        1141
     );
 
 }
@@ -663,14 +654,12 @@ function drawCard() {
 function previewLoop() {
 
     drawCard();
-
     animationFrame = requestAnimationFrame(previewLoop);
 }
 
 templateVideo.addEventListener("loadeddata", function() {
 
     templateVideo.play().catch(function() {});
-
     drawCard();
 
     if (!animationFrame) {
@@ -690,8 +679,7 @@ async function generateVideo() {
         return;
     }
 
-    if (!window.MediaRecorder ||
-        !canvas.captureStream) {
+    if (!window.MediaRecorder || !canvas.captureStream) {
         alert("Video generation is not supported in this browser.");
         return;
     }
@@ -711,9 +699,7 @@ async function generateVideo() {
     }
 
     try {
-
         recorder = new MediaRecorder(stream, options);
-
     } catch (error) {
         alert("Unable to start video recording: " + error.message);
         return;
@@ -754,7 +740,6 @@ async function generateVideo() {
     await templateVideo.play().catch(function() {});
 
     drawCard();
-
     recorder.start();
 
     document.getElementById("status").innerText =
@@ -790,9 +775,7 @@ function saveVideo() {
         ".webm";
 
     document.body.appendChild(link);
-
     link.click();
-
     document.body.removeChild(link);
 
     setTimeout(function() {
@@ -804,9 +787,7 @@ function saveVideo() {
 // PRINT / SAVE PDF
 
 function printCard() {
-
     drawCard();
-
     window.print();
 }
 
