@@ -3,159 +3,111 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-
 <title>Wonder Classes | AI Homework Assistant</title>
 
 <style>
-:root {
-  --navy:#102d50;
-  --teal:#0796a8;
-  --gold:#d6a33b;
+:root{
+--navy:#102d50;
+--teal:#0796a8;
+--gold:#d6a33b;
 }
-
-* {
-  box-sizing:border-box;
+*{box-sizing:border-box}
+body{
+margin:0;
+background:#f2f5f8;
+color:#172638;
+font-family:Arial,sans-serif;
 }
-
-body {
-  margin:0;
-  background:#f2f5f8;
-  color:#172638;
-  font-family:Arial,sans-serif;
+.wrap{
+max-width:1000px;
+margin:auto;
+padding:18px;
 }
-
-.wrap {
-  max-width:1000px;
-  margin:auto;
-  padding:18px;
+.head{
+background:var(--navy);
+color:white;
+padding:20px;
+border-radius:16px;
 }
-
-.head {
-  background:var(--navy);
-  color:white;
-  padding:20px;
-  border-radius:16px;
+.head h1{margin:0 0 6px;font-size:24px}
+.head p{margin:0}
+.panel{
+background:white;
+padding:18px;
+border-radius:14px;
+margin-top:16px;
+box-shadow:0 3px 15px #132b4512;
 }
-
-.head h1 {
-  margin:0 0 6px;
-  font-size:24px;
+.row{
+display:grid;
+grid-template-columns:repeat(2,minmax(0,1fr));
+gap:12px;
 }
-
-.head p {
-  margin:0;
-  opacity:.9;
+label{
+font-weight:700;
+font-size:13px;
+display:block;
+margin:8px 0 5px;
 }
-
-.panel {
-  background:white;
-  padding:18px;
-  border-radius:14px;
-  margin-top:16px;
-  box-shadow:0 3px 15px #132b4512;
+input,textarea{
+width:100%;
+padding:12px;
+border:1px solid #cbd5df;
+border-radius:9px;
+font:16px Arial;
+background:white;
 }
-
-.row {
-  display:grid;
-  grid-template-columns:repeat(2,minmax(0,1fr));
-  gap:12px;
+textarea{min-height:90px}
+.btns{
+display:flex;
+flex-wrap:wrap;
+gap:10px;
+margin-top:14px;
 }
-
-label {
-  font-weight:700;
-  font-size:13px;
-  display:block;
-  margin:8px 0 5px;
+button{
+border:0;
+border-radius:9px;
+padding:12px 16px;
+background:var(--teal);
+color:white;
+font-weight:700;
+font-size:15px;
+cursor:pointer;
 }
-
-input,textarea,select {
-  width:100%;
-  padding:12px;
-  border:1px solid #cbd5df;
-  border-radius:9px;
-  font:16px Arial;
-  background:white;
+.secondary{background:var(--navy)}
+.gold{background:#a97514}
+button:disabled{opacity:.5}
+.status{
+font-size:13px;
+color:#526273;
+margin-top:10px;
+white-space:pre-wrap;
 }
-
-textarea {
-  min-height:90px;
-  resize:vertical;
+.preview{
+width:min(100%,430px);
+margin:12px auto;
+background:#eee;
+border-radius:10px;
+overflow:hidden;
 }
-
-.btns {
-  display:flex;
-  flex-wrap:wrap;
-  gap:10px;
-  margin-top:14px;
+canvas{
+width:100%;
+display:block;
 }
-
-button {
-  border:0;
-  border-radius:9px;
-  padding:12px 16px;
-  background:var(--teal);
-  color:white;
-  font-weight:700;
-  font-size:15px;
-  cursor:pointer;
+.small{
+font-size:12px;
+color:#607080;
+line-height:1.5;
 }
-
-button.secondary {
-  background:var(--navy);
-}
-
-button.gold {
-  background:#a97514;
-}
-
-button:disabled {
-  opacity:.5;
-}
-
-.status {
-  font-size:13px;
-  color:#526273;
-  margin-top:10px;
-  white-space:pre-wrap;
-}
-
-.preview {
-  width:min(100%,430px);
-  margin:12px auto 0;
-  background:#eee;
-  border-radius:10px;
-  overflow:hidden;
-}
-
-.preview canvas {
-  width:100%;
-  display:block;
-}
-
-.small {
-  font-size:12px;
-  color:#607080;
-  line-height:1.5;
-}
-
-.wide {
-  grid-column:1/-1;
-}
-
-@media(max-width:600px) {
-  .row {
-    grid-template-columns:1fr;
-  }
-
-  .head h1 {
-    font-size:21px;
-  }
+.wide{grid-column:1/-1}
+@media(max-width:600px){
+.row{grid-template-columns:1fr}
+.head h1{font-size:21px}
 }
 </style>
 </head>
 
 <body>
-
 <main class="wrap">
 
 <header class="head">
@@ -164,12 +116,10 @@ button:disabled {
 </header>
 
 <section class="panel">
-
 <h2>1. Record Your Instructions</h2>
-
 <p class="small">
 Tap Start Recording and speak naturally.
-You can also type your instructions.
+You can also type instructions.
 </p>
 
 <div class="btns">
@@ -180,26 +130,17 @@ Stop Recording
 </div>
 
 <label>Recognised / Typed Instruction</label>
-
 <textarea id="transcript"
-placeholder="Example: Today is 27 November. Rahul, Class 10, Mathematics. Complete Exercise 6.2, Questions 1 to 5.">
-</textarea>
+placeholder="Today is 27 November. Homework for Rahul is Exercise 6.2, Questions 1 to 5."></textarea>
 
 <div class="btns">
-<button id="extractBtn" class="gold">
-Extract Details
-</button>
+<button id="extractBtn" class="gold">Extract Details</button>
 </div>
 
-<div id="speechStatus" class="status">
-Ready.
-</div>
-
+<div id="speechStatus" class="status">Ready.</div>
 </section>
 
-
 <section class="panel">
-
 <h2>2. Student Homework Details</h2>
 
 <div class="row">
@@ -226,90 +167,68 @@ Ready.
 
 <div class="wide">
 <label>Previous Homework Status</label>
-<input id="previous"
-placeholder="Completed / Needs improvement">
+<input id="previous" placeholder="Completed / Needs improvement">
 </div>
 
 <div class="wide">
 <label>Today's Homework Tasks</label>
-<textarea id="homework"
-placeholder="Enter today's homework">
-</textarea>
+<textarea id="homework"></textarea>
 </div>
 
 <div>
 <label>Class Performance</label>
-<input id="performance"
-placeholder="Good participation">
+<input id="performance" placeholder="Good participation">
 </div>
 
 <div>
 <label>Performance Score</label>
-<input id="score"
-placeholder="85/100">
+<input id="score" placeholder="85/100">
 </div>
 
 </div>
 
-<p class="small">
-Please check all extracted information before generating
-your homework card.
-</p>
-
+<p class="small">Review all details before generating your card.</p>
 </section>
 
-
 <section class="panel">
-
 <h2>3. Generate Homework Video</h2>
 
 <p class="small">
-Keep template.mp4 in the same GitHub repository folder
-as index.html.
+Your template.mp4 must be in the same repository folder as index.html.
 </p>
 
 <div class="btns">
-
-<button id="previewBtn">
-Refresh Preview
-</button>
-
-<button class="secondary" id="generateBtn">
-Generate Video
-</button>
-
-<button class="gold" id="downloadBtn" disabled>
-Save Video
-</button>
-
-<button class="secondary" id="pdfBtn">
-Print / Save PDF
-</button>
-
+<button id="previewBtn">Refresh Preview</button>
+<button class="secondary" id="generateBtn">Generate Video</button>
+<button class="gold" id="downloadBtn" disabled>Save Video</button>
+<button class="secondary" id="pdfBtn">Print / Save PDF</button>
 </div>
 
 <div class="preview">
-<canvas id="canvas"
-width="1080"
-height="1350">
-</canvas>
+<canvas id="canvas" width="1080" height="1350"></canvas>
 </div>
 
-<div id="videoStatus" class="status">
-Loading template...
-</div>
+<div id="videoStatus" class="status">Checking template...</div>
 
 <video
 id="sourceVideo"
-src="template.mp4"
+src="./template.mp4"
 muted
 playsinline
 loop
-style="display:none">
+preload="auto"
+style="
+position:fixed;
+width:2px;
+height:2px;
+opacity:0.01;
+left:-100px;
+top:0;
+pointer-events:none;
+">
 </video>
 
-<video
-id="resultVideo"
+<video id="resultVideo"
 controls
 playsinline
 style="display:none;width:min(100%,430px);margin:12px auto">
@@ -318,12 +237,10 @@ style="display:none;width:min(100%,430px);margin:12px auto">
 </section>
 
 <footer class="small" style="text-align:center;padding:18px">
-Wonder Classes · Education that builds knowledge,
-confidence & character.
+Wonder Classes · Education that builds knowledge, confidence & character.
 </footer>
 
 </main>
-
 
 <script>
 
@@ -335,6 +252,8 @@ const ctx = canvas.getContext('2d');
 
 let recognition = null;
 let recordedBlob = null;
+let animationFrame = null;
+let recording = false;
 
 $('date').value =
 new Intl.DateTimeFormat('en-GB',{
@@ -343,531 +262,457 @@ month:'long',
 year:'numeric'
 }).format(new Date());
 
-
-function val(id) {
+function val(id){
 return $(id).value.trim();
 }
 
+function fitText(text,maxWidth,font){
+ctx.font=font;
+let words=(text||'').split(/\s+/);
+let lines=[];
+let line='';
 
-function fitText(text,maxWidth,font) {
-
-ctx.font = font;
-
-let words = (text || '').split(/\s+/);
-let lines = [];
-let line = '';
-
-for(const w of words) {
-
-let test = line ? line+' '+w : w;
-
-if(ctx.measureText(test).width > maxWidth && line) {
+for(const w of words){
+let test=line?line+' '+w:w;
+if(ctx.measureText(test).width>maxWidth && line){
 lines.push(line);
-line = w;
-} else {
-line = test;
+line=w;
+}else{
+line=test;
 }
-
 }
-
-if(line) lines.push(line);
-
+if(line)lines.push(line);
 return lines;
-
 }
 
+function draw(){
 
-function draw() {
+ctx.clearRect(0,0,1080,1350);
 
-if(video.readyState >= 2) {
+if(video.readyState>=2 && video.videoWidth){
+
+try{
 ctx.drawImage(video,0,0,1080,1350);
-} else {
-
-ctx.fillStyle='#fff';
-ctx.fillRect(0,0,1080,1350);
-
-ctx.fillStyle='#123';
-ctx.font='bold 38px Arial';
-
-ctx.fillText('Loading template.mp4…',300,650);
-
+}catch(e){
+drawFallback();
 }
 
+}else{
+drawFallback();
+}
 
-// DATE, STUDENT, CLASS AND SUBJECT
-
-ctx.textAlign='center';
 ctx.textBaseline='middle';
+ctx.textAlign='center';
 ctx.fillStyle='#173b54';
 ctx.font='bold 27px Arial';
 
 ctx.fillText(val('date'),165,452,210);
-
 ctx.fillText(val('student'),435,452,260);
-
 ctx.fillText(val('className'),700,452,190);
-
 ctx.fillText(val('subject'),940,452,190);
 
-
-// PREVIOUS HOMEWORK
-
 ctx.textAlign='left';
-ctx.fillStyle='#173b54';
 ctx.font='bold 25px Arial';
 
-let prev = val('previous');
+let prev=fitText(val('previous'),590,'bold 25px Arial');
 
-if(prev) {
-
-let ls = fitText(prev,590,'bold 25px Arial');
-
-ls.slice(0,2).forEach((t,i)=>{
+prev.slice(0,2).forEach((t,i)=>{
 ctx.fillText(t,365,695+i*34);
 });
 
-}
-
-
-// TODAY'S HOMEWORK
-
 ctx.font='bold 29px Arial';
 
-let tasks = fitText(
-val('homework'),
-560,
-'bold 29px Arial'
-);
+let tasks=fitText(val('homework'),560,'bold 29px Arial');
 
 tasks.slice(0,9).forEach((t,i)=>{
 ctx.fillText(t,115,945+i*43);
 });
 
-
-// PERFORMANCE
-
-let perf = val('performance');
-let score = val('score');
-
 ctx.font='bold 23px Arial';
 ctx.textAlign='center';
 
-if(perf) {
-ctx.fillText(perf,820,875,300);
+if(val('performance')){
+ctx.fillText(val('performance'),820,875,300);
 }
 
-if(score) {
-ctx.fillText(score,820,915,300);
+if(val('score')){
+ctx.fillText(val('score'),820,915,300);
 }
 
 }
 
+function drawFallback(){
 
-function previewLoop() {
+ctx.fillStyle='#ffffff';
+ctx.fillRect(0,0,1080,1350);
 
+ctx.fillStyle='#102d50';
+ctx.font='bold 40px Arial';
+ctx.textAlign='center';
+ctx.fillText('WONDER CLASSES',540,650);
+
+ctx.font='26px Arial';
+ctx.fillText('Loading animated template...',540,710);
+
+}
+
+function previewLoop(){
 draw();
-
-requestAnimationFrame(previewLoop);
-
+animationFrame=requestAnimationFrame(previewLoop);
 }
-
 
 video.addEventListener('loadeddata',()=>{
-$('videoStatus').textContent =
-'Template loaded. Preview is ready.';
+$('videoStatus').textContent='Template loaded successfully.';
 draw();
 });
 
+video.addEventListener('canplay',()=>{
+$('videoStatus').textContent='Template ready. Preview is active.';
+draw();
+});
 
 video.addEventListener('error',()=>{
-$('videoStatus').textContent =
-'Could not load template.mp4. Check filename and location.';
+$('videoStatus').textContent=
+'ERROR: template.mp4 could not load. Check filename and repository location.';
+});
+
+video.addEventListener('stalled',()=>{
+$('videoStatus').textContent='Video loading is taking longer than expected.';
 });
 
 video.load();
-
 previewLoop();
 
 
-// EXTRACT HOMEWORK INFORMATION
+// EXTRACT DETAILS
 
-function parseInstruction() {
+function parseInstruction(){
 
-let t = val('transcript');
+let t=val('transcript');
 
-if(!t) {
-
-$('speechStatus').textContent =
-'Please record or type an instruction first.';
-
+if(!t){
+$('speechStatus').textContent='Please enter or record instructions.';
 return;
-
 }
 
+let dateMatch=t.match(/(?:today is|date is)\s+([^,.]+)/i);
 
-let dateMatch =
-t.match(/(?:today is|date is)\s+([^,.]+)/i);
-
-if(dateMatch) {
-$('date').value = dateMatch[1].trim();
+if(dateMatch){
+$('date').value=dateMatch[1].trim();
 }
 
+let nameMatch=t.match(/(?:homework for|for)\s+([A-Z][a-z]+(?:\s+[A-Z][a-z]+)?)/i);
 
-let nameMatch =
-t.match(/(?:homework for|for)\s+([A-Z][a-z]+(?:\s+[A-Z][a-z]+)?)/i);
-
-if(nameMatch) {
-$('student').value = nameMatch[1].trim();
+if(nameMatch){
+$('student').value=nameMatch[1].trim();
 }
 
+let classMatch=t.match(/class\s*(?:number\s*)?([0-9]{1,2})/i);
 
-let classMatch =
-t.match(/class\s*(?:number\s*)?([0-9]{1,2})/i);
-
-if(classMatch) {
-$('className').value = classMatch[1];
+if(classMatch){
+$('className').value=classMatch[1];
 }
 
-
-let subjects = [
-'Mathematics',
-'Maths',
-'Science',
-'English',
-'History',
-'Geography',
-'Physics',
-'Chemistry',
-'Biology',
-'Computer'
+let subjects=[
+'Mathematics','Maths','Science','English',
+'History','Geography','Physics','Chemistry',
+'Biology','Computer'
 ];
 
-let found = subjects.find(s=>
+let found=subjects.find(s=>
 new RegExp('\\b'+s+'\\b','i').test(t)
 );
 
-if(found) {
-$('subject').value = found;
+if(found){
+$('subject').value=found;
 }
 
-
-let hw = t
+let hw=t
 .replace(/^(today is\s+[^,.]+[,.]?\s*)/i,'')
 .replace(/^(the\s+)?homework\s+for\s+/i,'');
 
-if(nameMatch) {
-
-hw = hw.replace(
+if(nameMatch){
+hw=hw.replace(
 new RegExp(
 '^'+nameMatch[1].replace(/[.*+?^${}()|[\]\\]/g,'\\$&')+
 '\\s*(?:will be|is)?\\s*',
 'i'
-),
-'');
-
+),''
+);
 }
 
-if(classMatch) {
-hw = hw.replace(/class\s*[0-9]{1,2}[,.]?/i,'');
+if(classMatch){
+hw=hw.replace(/class\s*[0-9]{1,2}[,.]?/i,'');
 }
 
-if(found) {
-hw = hw.replace(new RegExp('\\b'+found+'\\b','i'),'');
+if(found){
+hw=hw.replace(new RegExp('\\b'+found+'\\b','i'),'');
 }
 
-hw = hw.replace(/^will be\s*/i,'').trim();
+hw=hw.replace(/^will be\s*/i,'').trim();
 
-if(hw) {
-$('homework').value = hw;
+if(hw){
+$('homework').value=hw;
 }
 
-$('speechStatus').textContent =
-'Details extracted. Please review every field before generating.';
+$('speechStatus').textContent=
+'Details extracted. Please review the fields.';
 
 draw();
-
 }
 
-$('extractBtn').onclick = parseInstruction;
+$('extractBtn').onclick=parseInstruction;
 
 
 // VOICE RECOGNITION
 
-const SpeechRecognition =
+const SpeechRecognition=
 window.SpeechRecognition ||
 window.webkitSpeechRecognition;
 
-if(SpeechRecognition) {
+if(SpeechRecognition){
 
-recognition = new SpeechRecognition();
+recognition=new SpeechRecognition();
+recognition.lang='en-IN';
+recognition.continuous=true;
+recognition.interimResults=true;
 
-recognition.lang = 'en-IN';
-recognition.continuous = true;
-recognition.interimResults = true;
+recognition.onresult=e=>{
+let text='';
 
-recognition.onresult = e => {
-
-let text = '';
-
-for(let i=0;i<e.results.length;i++) {
-
-text += e.results[i][0].transcript +
-(e.results[i].isFinal ? ' ' : '');
-
+for(let i=0;i<e.results.length;i++){
+text+=e.results[i][0].transcript+' ';
 }
 
-$('transcript').value = text;
-
+$('transcript').value=text.trim();
 };
 
-recognition.onerror = e => {
-
-$('speechStatus').textContent =
-'Speech recognition issue: '+e.error;
-
+recognition.onerror=e=>{
+$('speechStatus').textContent='Speech issue: '+e.error;
 };
 
-recognition.onend = () => {
-
-$('startBtn').disabled = false;
-$('stopBtn').disabled = true;
-
-$('speechStatus').textContent =
-'Recording stopped. Tap Extract Details.';
-
+recognition.onend=()=>{
+$('startBtn').disabled=false;
+$('stopBtn').disabled=true;
+$('speechStatus').textContent='Recording stopped. Tap Extract Details.';
 };
 
 }
 
+$('startBtn').onclick=()=>{
 
-$('startBtn').onclick = () => {
-
-if(!recognition) {
-
-$('speechStatus').textContent =
-'Speech recognition is not supported. Try Chrome or type your instruction.';
-
+if(!recognition){
+$('speechStatus').textContent=
+'Speech recognition unavailable. Please use Chrome or type instructions.';
 return;
-
 }
 
-try {
-
-$('transcript').value = '';
-
+try{
+$('transcript').value='';
 recognition.start();
 
-$('startBtn').disabled = true;
-$('stopBtn').disabled = false;
+$('startBtn').disabled=true;
+$('stopBtn').disabled=false;
 
-$('speechStatus').textContent =
-'Listening... Speak clearly.';
-
-} catch(e) {
-
-$('speechStatus').textContent =
-'Could not start microphone. Check browser permission.';
-
+$('speechStatus').textContent='Listening...';
+}catch(e){
+$('speechStatus').textContent='Microphone could not start. Check permission.';
 }
+};
 
+$('stopBtn').onclick=()=>{
+if(recognition)recognition.stop();
 };
 
 
-$('stopBtn').onclick = () => {
+// REFRESH PREVIEW
 
-if(recognition) {
-recognition.stop();
+$('previewBtn').onclick=()=>{
+if(video.readyState<2){
+video.load();
+$('videoStatus').textContent='Waiting for video to load...';
+}else{
+video.currentTime=0;
+video.play().catch(()=>{});
+draw();
 }
-
 };
-
-
-$('previewBtn').onclick = draw;
-
 
 [
-'date',
-'student',
-'className',
-'subject',
-'previous',
-'homework',
-'performance',
-'score'
+'date','student','className','subject',
+'previous','homework','performance','score'
 ].forEach(id=>{
-
 $(id).addEventListener('input',draw);
-
 });
 
 
 // GENERATE VIDEO
 
-$('generateBtn').onclick = async () => {
+$('generateBtn').onclick=async()=>{
 
-if(!video.videoWidth) {
+if(!video.videoWidth || video.readyState<2){
 
-$('videoStatus').textContent =
-'Template is not loaded. Check template.mp4.';
-
+$('videoStatus').textContent=
+'Template has not loaded. Please check template.mp4 and refresh the page.';
 return;
-
 }
 
-if(!canvas.captureStream || !window.MediaRecorder) {
+if(!canvas.captureStream || !window.MediaRecorder){
 
-$('videoStatus').textContent =
-'Video recording is not supported. Try Chrome on Android.';
-
+$('videoStatus').textContent=
+'Video recording is not supported by this browser. Please use Chrome.';
 return;
-
 }
 
-$('generateBtn').disabled = true;
+$('generateBtn').disabled=true;
+$('downloadBtn').disabled=true;
 
-$('videoStatus').textContent =
-'Generating a 10-second animated homework video...';
+$('videoStatus').textContent=
+'Preparing your animated homework video...';
 
-video.currentTime = 0;
+try{
+
+video.pause();
+video.currentTime=0;
 
 await video.play();
 
 draw();
 
-let stream = canvas.captureStream(30);
+let stream=canvas.captureStream(30);
+let chunks=[];
 
-let chunks = [];
+let mime='video/webm;codecs=vp8';
 
-let mime =
-MediaRecorder.isTypeSupported('video/webm;codecs=vp9')
-? 'video/webm;codecs=vp9'
-: 'video/webm';
+if(!MediaRecorder.isTypeSupported(mime)){
+mime='video/webm';
+}
 
-let rec = new MediaRecorder(stream,{
+let rec=new MediaRecorder(stream,{
 mimeType:mime
 });
 
-rec.ondataavailable = e => {
-
-if(e.data.size) {
-chunks.push(e.data);
-}
-
+rec.ondataavailable=e=>{
+if(e.data.size)chunks.push(e.data);
 };
 
-rec.onstop = () => {
+rec.onerror=e=>{
+$('videoStatus').textContent='Recording error occurred.';
+$('generateBtn').disabled=false;
+stream.getTracks().forEach(t=>t.stop());
+};
 
-recordedBlob = new Blob(chunks,{
-type:'video/webm'
-});
+rec.onstop=()=>{
 
-let url = URL.createObjectURL(recordedBlob);
+recordedBlob=new Blob(chunks,{type:mime});
 
-$('resultVideo').src = url;
+let url=URL.createObjectURL(recordedBlob);
 
-$('resultVideo').style.display = 'block';
+$('resultVideo').src=url;
+$('resultVideo').style.display='block';
 
-$('downloadBtn').disabled = false;
+$('downloadBtn').disabled=false;
+$('generateBtn').disabled=false;
 
-$('videoStatus').textContent =
-'Video created. Save Video downloads a WebM file.';
-
-$('generateBtn').disabled = false;
+$('videoStatus').textContent=
+'Your homework video is ready. Tap Save Video.';
 
 stream.getTracks().forEach(t=>t.stop());
-
 video.pause();
 
 };
 
 rec.start();
 
-setTimeout(()=>{
-rec.stop();
-},10000);
+let start=performance.now();
 
-};
-
-
-// SAVE VIDEO
-
-$('downloadBtn').onclick = () => {
-
-if(!recordedBlob) return;
-
-let a = document.createElement('a');
-
-a.href = URL.createObjectURL(recordedBlob);
-
-a.download =
-'Wonder-Classes-'+
-(val('student') || 'Homework').replace(/[^a-z0-9_-]/gi,'_')+
-'.webm';
-
-a.click();
-
-};
-
-
-// PRINT / PDF
-
-$('pdfBtn').onclick = () => {
+function renderRecording(now){
 
 draw();
 
-window.print();
+if(now-start<10000){
+requestAnimationFrame(renderRecording);
+}else{
+rec.stop();
+}
+}
 
+requestAnimationFrame(renderRecording);
+
+}catch(e){
+
+$('videoStatus').textContent=
+'Could not generate video: '+e.message;
+
+$('generateBtn').disabled=false;
+
+}
+
+};
+
+
+// DOWNLOAD VIDEO
+
+$('downloadBtn').onclick=()=>{
+
+if(!recordedBlob)return;
+
+let a=document.createElement('a');
+
+a.href=URL.createObjectURL(recordedBlob);
+
+a.download=
+'Wonder-Classes-'+
+(val('student')||'Homework').replace(/[^a-z0-9_-]/gi,'_')+
+'.webm';
+
+document.body.appendChild(a);
+a.click();
+a.remove();
+
+};
+
+
+// PRINT PDF
+
+$('pdfBtn').onclick=()=>{
+draw();
+window.print();
 };
 
 </script>
 
-
 <style>
-
-@media print {
-
-body {
-background:white;
-}
-
+@media print{
+body{background:white}
 .head,
 .panel>h2,
 .panel>p,
 .panel>.btns,
 .panel>label,
-.panel>input,
-.panel>textarea,
 .panel>.row,
 .panel>.status,
 footer,
 #sourceVideo,
-#resultVideo {
+#resultVideo{
 display:none!important;
 }
-
-.panel {
+.panel{
 box-shadow:none;
 margin:0;
 padding:0;
 }
-
-.preview {
+.preview{
 width:100%;
 max-width:none;
 margin:0;
 }
-
-canvas {
+canvas{
 width:100%!important;
 height:auto!important;
 }
-
-.wrap {
-padding:0;
+.wrap{padding:0}
 }
-
-}
-
 </style>
 
 </body>
