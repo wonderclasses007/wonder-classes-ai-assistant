@@ -1,0 +1,110 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Wonder Classes – AI Homework Assistant</title>
+<style>
+:root{--navy:#10284a;--blue:#1c4778;--gold:#d5ad55;--bg:#f3f6fa;--red:#c62828}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);font-family:Arial,sans-serif;color:#182536}
+header{background:var(--navy);color:white;padding:22px 18px;text-align:center;border-bottom:4px solid var(--gold)}
+header h1{margin:0;font-size:22px;letter-spacing:1px}header p{margin:7px 0 0;color:#dce6f2}
+main{max-width:850px;margin:18px auto;padding:0 14px}.panel{background:white;border-radius:14px;padding:18px;margin:14px 0;box-shadow:0 3px 14px #152d4812}
+h2{font-size:18px;color:var(--navy);margin:0 0 14px}.hint{font-size:13px;color:#586779;line-height:1.5}
+button{border:0;border-radius:9px;padding:12px 15px;font-weight:700;cursor:pointer;background:var(--navy);color:white;margin:4px 3px 4px 0}
+button.secondary{background:#e8eef5;color:var(--navy)}button.gold{background:var(--gold);color:#182536}
+button:disabled{opacity:.45;cursor:not-allowed}
+input,textarea,select{width:100%;padding:11px;border:1px solid #cbd5e1;border-radius:8px;margin:5px 0 12px;font:inherit;background:white}
+textarea{min-height:85px;resize:vertical}.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+label{font-weight:700;font-size:13px;color:#33465c}.student{display:flex;align-items:center;gap:10px;border:1px solid #d9e1eb;padding:12px;border-radius:9px;margin:7px 0}.student input{width:auto;margin:0}
+.status{padding:10px;border-radius:8px;background:#eef4fa;font-size:13px;margin-top:8px}.warning{background:#fff0f0;color:#a31616;border:1px solid #efb5b5;font-weight:700}
+.card{border:1px solid #d7e0ea;border-radius:12px;padding:14px;margin-top:12px}.badge{display:inline-block;background:#fff0f0;color:#a31616;padding:6px 9px;border-radius:6px;font-weight:700;font-size:12px}
+footer{text-align:center;color:#687789;font-size:12px;padding:18px}
+@media(max-width:560px){.grid{grid-template-columns:1fr}header h1{font-size:19px}}
+</style>
+</head>
+<body>
+<header><h1>WONDER CLASSES</h1><p>AI HOMEWORK ASSISTANT · Speak. Review. Generate.</p></header>
+<main>
+<section class="panel">
+<h2>1. Select students</h2>
+<p class="hint">Choose the students who should receive this assignment. The test database currently contains the two sample students.</p>
+<div id="students">
+<label class="student"><input type="checkbox" value="Ananya" data-class="9" checked> <span><b>Ananya</b> · Class 9 · Roll 01</span></label>
+<label class="student"><input type="checkbox" value="Rahul" data-class="9"> <span><b>Rahul</b> · Class 9 · Roll 02</span></label>
+</div>
+</section>
+<section class="panel">
+<h2>2. Speak your homework</h2>
+<p class="hint">Allow microphone access when Chrome asks. Hindi, English and Hinglish recognition depends on the speech service available on your phone. You can also type or correct the transcript below.</p>
+<button id="record">🎙 Start speaking</button><button class="secondary" id="stop" disabled>Stop</button>
+<div id="micStatus" class="status">Microphone is ready.</div>
+<label for="transcript">Recognised speech / transcript</label>
+<textarea id="transcript" placeholder="Example: Class 9 Maths. Topic Heron's Formula. Ananya ko question 9 karna hai, Rahul ko question 6 se 10. Kal submit karna hai."></textarea>
+<button class="secondary" id="extract">Extract assignment details</button>
+</section>
+<section class="panel">
+<h2>3. Review assignment details</h2>
+<div class="grid">
+<div><label>Class</label><input id="class" value="9"></div>
+<div><label>Subject</label><input id="subject" placeholder="Mathematics"></div>
+<div><label>Topic covered</label><input id="topic" placeholder="Heron's Formula"></div>
+<div><label>Submission date</label><input id="due" placeholder="Tomorrow"></div>
+</div>
+<label>Homework instructions</label><textarea id="homework" placeholder="Enter questions or tasks"></textarea>
+<p class="hint">Previous homework and performance are recorded separately for each selected student below. Scores are out of 100.</p>
+<div id="individual">
+<div class="card" data-name="Ananya"><h3>Ananya · Class 9</h3><label>Previous homework</label><select class="previous"><option>Completed</option><option selected>Not completed</option><option>Partially completed</option></select><div class="warning">🔴 NOT COMPLETED</div><div class="grid"><div><label>Behaviour / 100</label><input class="behaviour" type="number" min="0" max="100" value="30"></div><div><label>Understanding / 100</label><input class="understanding" type="number" min="0" max="100" value="40"></div><div><label>Participation / 100</label><input class="participation" type="number" min="0" max="100" value="60"></div><div><label>Overall performance / 100</label><input class="performance" type="number" min="0" max="100" placeholder="Not assessed"></div></div></div>
+<div class="card" data-name="Rahul"><h3>Rahul · Class 9</h3><label>Previous homework</label><select class="previous"><option selected>Not assessed</option><option>Completed</option><option>Not completed</option><option>Partially completed</option></select><div class="grid"><div><label>Behaviour / 100</label><input class="behaviour" type="number" min="0" max="100" placeholder="Not assessed"></div><div><label>Understanding / 100</label><input class="understanding" type="number" min="0" max="100" placeholder="Not assessed"></div><div><label>Participation / 100</label><input class="participation" type="number" min="0" max="100" placeholder="Not assessed"></div><div><label>Overall performance / 100</label><input class="performance" type="number" min="0" max="100" placeholder="Not assessed"></div></div></div>
+</div>
+<button class="gold" id="preview">Preview selected students</button>
+<div id="previews"></div>
+</section>
+<section class="panel">
+<h2>4. Template video</h2>
+<label for="template">Choose your blank Wonder Classes MP4 template from your phone</label>
+<input id="template" type="file" accept="video/mp4,video/*">
+<div class="hint">This first prototype captures voice, lets you select students and prepares personalised assignment previews. MP4 rendering with text positioned precisely on your branded template is the next build stage; this page does not yet export finished videos.</div>
+</section>
+</main>
+<footer>Wonder Classes · Learning… Simplified.</footer>
+<script>
+const $=id=>document.getElementById(id);
+let recognition=null;
+const SpeechRecognition=window.SpeechRecognition||window.webkitSpeechRecognition;
+if(SpeechRecognition){
+ recognition=new SpeechRecognition(); recognition.continuous=true; recognition.interimResults=true; recognition.lang='hi-IN';
+ recognition.onresult=e=>{let finalText='';for(let i=0;i<e.results.length;i++) finalText+=e.results[i][0].transcript+(e.results[i].isFinal?' ':'');$('transcript').value=finalText;};
+ recognition.onerror=e=>$('micStatus').textContent='Microphone recognition issue: '+e.error+'. You can type the instructions instead.';
+ recognition.onend=()=>{$('record').disabled=false;$('stop').disabled=true;$('micStatus').textContent='Recording stopped. Review the transcript.';};
+}else{$('micStatus').textContent='Speech recognition is not supported by this browser. Type your instructions in the box.';$('record').disabled=true;}
+$('record').onclick=()=>{if(!recognition)return;recognition.lang='hi-IN';recognition.start();$('record').disabled=true;$('stop').disabled=false;$('micStatus').textContent='Listening… Speak clearly. You can mix Hindi and English.';};
+$('stop').onclick=()=>{if(recognition)recognition.stop();};
+$('extract').onclick=()=>{
+ const t=$('transcript').value;
+ const topic=t.match(/(?:topic(?:\s+is)?|covered|padhaya|पढ़ाया)\s*[:\-]?\s*([^,.]+)/i);
+ const subj=t.match(/\b(Maths|Mathematics|Science|English|Hindi|SST)\b/i);
+ const due=t.match(/(tomorrow|kal|आज|today|परसों)/i);
+ if(topic)$('topic').value=topic[1].trim();
+ if(subj)$('subject').value=subj[1];
+ if(due)$('due').value=/kal|tomorrow/i.test(due[1])?'Tomorrow':due[1];
+ $('homework').value=t;
+ $('micStatus').textContent='Draft fields updated where recognisable. Please verify every field before using it.';
+};
+$('preview').onclick=()=>{
+ const chosen=[...document.querySelectorAll('#students input:checked')].map(x=>x.value);
+ const root=$('previews');root.innerHTML='';
+ if(!chosen.length){root.textContent='Select at least one student.';return;}
+ chosen.forEach(name=>{
+  const c=document.querySelector('.card[data-name="'+name+'"]');
+  const get=cls=>c.querySelector('.'+cls).value||'Not assessed';
+  const prev=c.querySelector('.previous').value;
+  const div=document.createElement('div');div.className='card';
+  const safe=s=>String(s).replace(/[&<>"']/g,m=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m]));
+  div.innerHTML='<h3>'+safe(name)+' · Class '+safe($('class').value)+'</h3><p><b>'+safe($('subject').value||'Subject not entered')+'</b> · '+safe($('topic').value||'Topic not entered')+'</p><p><b>Homework:</b><br>'+safe($('homework').value||'Homework not entered').replace(/\n/g,'<br>')+'</p><p><b>Submission:</b> '+safe($('due').value||'Not entered')+'</p><p><b>Previous homework:</b> '+safe(prev)+'</p><p>Behaviour: '+safe(get('behaviour'))+'/100 · Understanding: '+safe(get('understanding'))+'/100 · Participation: '+safe(get('participation'))+'/100 · Overall: '+safe(get('performance'))+'</p>';
+  if(prev==='Not completed')div.innerHTML+='<span class="badge">🔴 NOT COMPLETED</span>';
+  root.appendChild(div);
+ });
+};
+</script>
+</body></html>
