@@ -2,111 +2,207 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Wonder Classes — Homework Template</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+
+<title>Wonder Classes | AI Homework Assistant</title>
+
 <style>
-*{box-sizing:border-box}
-body{margin:0;background:#f2f4f8;font-family:Arial,sans-serif;color:#1d2940}
-header{background:#14264b;color:#fff;padding:18px;text-align:center}
-header h1{margin:0;font-size:22px}
-header p{margin:5px 0 0;font-size:13px}
-main{max-width:900px;margin:18px auto;padding:0 12px}
-.box{background:white;border-radius:14px;padding:16px;margin-bottom:16px;box-shadow:0 3px 14px #14264b12}
-h2{font-size:17px;margin:0 0 10px;color:#14264b}
-.help{font-size:13px;color:#667085;line-height:1.5}
-textarea,input{width:100%;padding:11px;border:1px solid #d5dce8;border-radius:8px;font:inherit;margin:4px 0 10px}
-textarea{min-height:100px}
-.grid{display:grid;grid-template-columns:repeat(2,1fr);gap:8px}
-label{font-size:12px;font-weight:bold;color:#58647a}
-button{border:0;border-radius:8px;padding:11px 15px;font-weight:bold;margin:4px 5px 4px 0;background:#14264b;color:white}
-button.alt{background:#e9e7f4;color:#4c4387}
-button:disabled{opacity:.5}
-#status{font-size:12px;color:#5b6475;margin-top:6px;min-height:16px}
-
-.paper{
-position:relative;
-width:100%;
-max-width:720px;
-aspect-ratio:1080/1350;
-margin:14px auto;
-background-image:url("wonder_homework_template.jpg");
-background-size:100% 100%;
-background-repeat:no-repeat;
-overflow:hidden;
-break-after:page
-}
-.paper:last-child{break-after:auto}
-.over{position:absolute;font-family:Arial,sans-serif;color:#17243b;overflow-wrap:anywhere}
-
-.date{left:5.8%;top:27%;width:18%;height:5%;font-size:clamp(8px,1.35vw,13px);text-align:center;padding-top:1.4%}
-.student{left:27.5%;top:27%;width:19.5%;height:5%;font-size:clamp(8px,1.35vw,13px);text-align:center;padding-top:1.4%}
-.class{left:53.5%;top:27%;width:14%;height:5%;font-size:clamp(8px,1.35vw,13px);text-align:center;padding-top:1.4%}
-.subject{left:76%;top:27%;width:17%;height:5%;font-size:clamp(8px,1.35vw,13px);text-align:center;padding-top:1.4%}
-.previous{left:9%;top:47%;width:78%;height:8%;font-size:clamp(8px,1.2vw,12px);font-weight:600;line-height:1.25}
-.tasks{left:9%;top:62%;width:48%;height:27%;font-size:clamp(8px,1.25vw,12px);line-height:1.35;white-space:pre-wrap}
-.performance{left:65%;top:62%;width:25%;height:27%;font-size:clamp(7px,1.05vw,11px);line-height:1.5;text-align:center;white-space:pre-wrap}
-
-@media(max-width:560px){
-.grid{grid-template-columns:1fr}
-.paper{width:100%}
+:root {
+  --navy:#102d50;
+  --teal:#0796a8;
+  --gold:#d6a33b;
 }
 
-@media print{
-@page{size:A4 portrait;margin:7mm}
-body{background:#fff}
-header,.controls{display:none!important}
-main{max-width:none;margin:0;padding:0}
-.box{box-shadow:none;padding:0;margin:0;border:0}
-#output{display:block!important}
-.paper{
-width:100%;
-max-width:none;
-height:auto;
-aspect-ratio:1080/1350;
-margin:0 auto;
-break-after:page;
-print-color-adjust:exact;
--webkit-print-color-adjust:exact
+* {
+  box-sizing:border-box;
 }
-.paper:last-child{break-after:auto}
+
+body {
+  margin:0;
+  background:#f2f5f8;
+  color:#172638;
+  font-family:Arial,sans-serif;
+}
+
+.wrap {
+  max-width:1000px;
+  margin:auto;
+  padding:18px;
+}
+
+.head {
+  background:var(--navy);
+  color:white;
+  padding:20px;
+  border-radius:16px;
+}
+
+.head h1 {
+  margin:0 0 6px;
+  font-size:24px;
+}
+
+.head p {
+  margin:0;
+  opacity:.9;
+}
+
+.panel {
+  background:white;
+  padding:18px;
+  border-radius:14px;
+  margin-top:16px;
+  box-shadow:0 3px 15px #132b4512;
+}
+
+.row {
+  display:grid;
+  grid-template-columns:repeat(2,minmax(0,1fr));
+  gap:12px;
+}
+
+label {
+  font-weight:700;
+  font-size:13px;
+  display:block;
+  margin:8px 0 5px;
+}
+
+input,textarea,select {
+  width:100%;
+  padding:12px;
+  border:1px solid #cbd5df;
+  border-radius:9px;
+  font:16px Arial;
+  background:white;
+}
+
+textarea {
+  min-height:90px;
+  resize:vertical;
+}
+
+.btns {
+  display:flex;
+  flex-wrap:wrap;
+  gap:10px;
+  margin-top:14px;
+}
+
+button {
+  border:0;
+  border-radius:9px;
+  padding:12px 16px;
+  background:var(--teal);
+  color:white;
+  font-weight:700;
+  font-size:15px;
+  cursor:pointer;
+}
+
+button.secondary {
+  background:var(--navy);
+}
+
+button.gold {
+  background:#a97514;
+}
+
+button:disabled {
+  opacity:.5;
+}
+
+.status {
+  font-size:13px;
+  color:#526273;
+  margin-top:10px;
+  white-space:pre-wrap;
+}
+
+.preview {
+  width:min(100%,430px);
+  margin:12px auto 0;
+  background:#eee;
+  border-radius:10px;
+  overflow:hidden;
+}
+
+.preview canvas {
+  width:100%;
+  display:block;
+}
+
+.small {
+  font-size:12px;
+  color:#607080;
+  line-height:1.5;
+}
+
+.wide {
+  grid-column:1/-1;
+}
+
+@media(max-width:600px) {
+  .row {
+    grid-template-columns:1fr;
+  }
+
+  .head h1 {
+    font-size:21px;
+  }
 }
 </style>
 </head>
 
 <body>
 
-<header>
+<main class="wrap">
+
+<header class="head">
 <h1>WONDER CLASSES</h1>
-<p>Homework Assignment Template</p>
+<p>AI Homework Assistant · Learning... Simplified.</p>
 </header>
 
-<main>
+<section class="panel">
 
-<section class="box controls">
-<h2>Enter or speak one homework instruction</h2>
+<h2>1. Record Your Instructions</h2>
 
-<p class="help">
-Example: "Class 9 Mathematics, Heron's formula.
-Rahul and Ananya. Previous homework completed.
-Today's task: solve questions 1 to 5.
-Submission tomorrow."
+<p class="small">
+Tap Start Recording and speak naturally.
+You can also type your instructions.
 </p>
 
-<textarea id="instruction"
-placeholder="Speak or type the complete homework instruction..."></textarea>
+<div class="btns">
+<button id="startBtn">🎙 Start Recording</button>
+<button class="secondary" id="stopBtn" disabled>
+Stop Recording
+</button>
+</div>
 
-<button class="alt" id="mic">🎙 Speak</button>
-<button id="make">Fill Homework Template</button>
-<button class="alt" id="print" disabled>Print / Save PDF</button>
-<button class="alt" id="clear">Clear</button>
+<label>Recognised / Typed Instruction</label>
 
-<div id="status">Ready.</div>
+<textarea id="transcript"
+placeholder="Example: Today is 27 November. Rahul, Class 10, Mathematics. Complete Exercise 6.2, Questions 1 to 5.">
+</textarea>
+
+<div class="btns">
+<button id="extractBtn" class="gold">
+Extract Details
+</button>
+</div>
+
+<div id="speechStatus" class="status">
+Ready.
+</div>
+
 </section>
 
-<section class="box controls">
-<h2>Review / correct details (optional)</h2>
 
-<div class="grid">
+<section class="panel">
+
+<h2>2. Student Homework Details</h2>
+
+<div class="row">
 
 <div>
 <label>Date</label>
@@ -114,231 +210,665 @@ placeholder="Speak or type the complete homework instruction..."></textarea>
 </div>
 
 <div>
-<label>Student name(s)</label>
-<input id="students" placeholder="Student name">
+<label>Student Name</label>
+<input id="student" placeholder="Student name">
 </div>
 
 <div>
 <label>Class</label>
-<input id="className">
+<input id="className" placeholder="e.g. 10">
 </div>
 
 <div>
 <label>Subject</label>
-<input id="subject">
+<input id="subject" placeholder="e.g. Mathematics">
+</div>
+
+<div class="wide">
+<label>Previous Homework Status</label>
+<input id="previous"
+placeholder="Completed / Needs improvement">
+</div>
+
+<div class="wide">
+<label>Today's Homework Tasks</label>
+<textarea id="homework"
+placeholder="Enter today's homework">
+</textarea>
 </div>
 
 <div>
-<label>Previous homework status</label>
-<input id="previous" placeholder="Completed / Pending">
+<label>Class Performance</label>
+<input id="performance"
+placeholder="Good participation">
 </div>
 
 <div>
-<label>Class performance</label>
-<input id="performance" placeholder="Participation 80, Understanding 90, Behaviour 85">
+<label>Performance Score</label>
+<input id="score"
+placeholder="85/100">
 </div>
 
 </div>
 
-<label>Today's homework tasks</label>
-<textarea id="tasks" placeholder="Homework tasks..."></textarea>
-
-<button id="update" class="alt">Update preview</button>
-</section>
-
-<section class="box">
-
-<h2 class="controls">Your completed Wonder Classes homework template</h2>
-
-<div id="output">
-<p class="help controls">
-Fill the instruction above to preview the original homework design.
+<p class="small">
+Please check all extracted information before generating
+your homework card.
 </p>
-</div>
 
 </section>
+
+
+<section class="panel">
+
+<h2>3. Generate Homework Video</h2>
+
+<p class="small">
+Keep template.mp4 in the same GitHub repository folder
+as index.html.
+</p>
+
+<div class="btns">
+
+<button id="previewBtn">
+Refresh Preview
+</button>
+
+<button class="secondary" id="generateBtn">
+Generate Video
+</button>
+
+<button class="gold" id="downloadBtn" disabled>
+Save Video
+</button>
+
+<button class="secondary" id="pdfBtn">
+Print / Save PDF
+</button>
+
+</div>
+
+<div class="preview">
+<canvas id="canvas"
+width="1080"
+height="1350">
+</canvas>
+</div>
+
+<div id="videoStatus" class="status">
+Loading template...
+</div>
+
+<video
+id="sourceVideo"
+src="template.mp4"
+muted
+playsinline
+loop
+style="display:none">
+</video>
+
+<video
+id="resultVideo"
+controls
+playsinline
+style="display:none;width:min(100%,430px);margin:12px auto">
+</video>
+
+</section>
+
+<footer class="small" style="text-align:center;padding:18px">
+Wonder Classes · Education that builds knowledge,
+confidence & character.
+</footer>
 
 </main>
 
+
 <script>
 
-const $=id=>document.getElementById(id);
+const $ = id => document.getElementById(id);
 
-const today=()=>new Date().toLocaleDateString('en-IN',{
+const video = $('sourceVideo');
+const canvas = $('canvas');
+const ctx = canvas.getContext('2d');
+
+let recognition = null;
+let recordedBlob = null;
+
+$('date').value =
+new Intl.DateTimeFormat('en-GB',{
 day:'2-digit',
-month:'short',
+month:'long',
 year:'numeric'
+}).format(new Date());
+
+
+function val(id) {
+return $(id).value.trim();
+}
+
+
+function fitText(text,maxWidth,font) {
+
+ctx.font = font;
+
+let words = (text || '').split(/\s+/);
+let lines = [];
+let line = '';
+
+for(const w of words) {
+
+let test = line ? line+' '+w : w;
+
+if(ctx.measureText(test).width > maxWidth && line) {
+lines.push(line);
+line = w;
+} else {
+line = test;
+}
+
+}
+
+if(line) lines.push(line);
+
+return lines;
+
+}
+
+
+function draw() {
+
+if(video.readyState >= 2) {
+ctx.drawImage(video,0,0,1080,1350);
+} else {
+
+ctx.fillStyle='#fff';
+ctx.fillRect(0,0,1080,1350);
+
+ctx.fillStyle='#123';
+ctx.font='bold 38px Arial';
+
+ctx.fillText('Loading template.mp4…',300,650);
+
+}
+
+
+// DATE, STUDENT, CLASS AND SUBJECT
+
+ctx.textAlign='center';
+ctx.textBaseline='middle';
+ctx.fillStyle='#173b54';
+ctx.font='bold 27px Arial';
+
+ctx.fillText(val('date'),165,452,210);
+
+ctx.fillText(val('student'),435,452,260);
+
+ctx.fillText(val('className'),700,452,190);
+
+ctx.fillText(val('subject'),940,452,190);
+
+
+// PREVIOUS HOMEWORK
+
+ctx.textAlign='left';
+ctx.fillStyle='#173b54';
+ctx.font='bold 25px Arial';
+
+let prev = val('previous');
+
+if(prev) {
+
+let ls = fitText(prev,590,'bold 25px Arial');
+
+ls.slice(0,2).forEach((t,i)=>{
+ctx.fillText(t,365,695+i*34);
 });
 
-$('date').value=today();
-
-function extract(){
-
-const t=$('instruction').value.trim();
-
-if(!t){
-$('status').textContent='Please enter or speak an instruction.';
-return;
 }
 
-const m=(r)=>{
-let x=t.match(r);
-return x?x[1].trim().replace(/[.;,]+$/,''):'';
-};
 
-const cls=m(/\bclass\s*(\d{1,2})\b/i);
+// TODAY'S HOMEWORK
 
-if(cls)$('className').value='Class '+cls;
+ctx.font='bold 29px Arial';
 
-const subs=[
-'Mathematics','Maths','Science','English',
-'Social Science','SST','Physics','Chemistry',
-'Biology','Accountancy','Economics','Business Studies'
+let tasks = fitText(
+val('homework'),
+560,
+'bold 29px Arial'
+);
+
+tasks.slice(0,9).forEach((t,i)=>{
+ctx.fillText(t,115,945+i*43);
+});
+
+
+// PERFORMANCE
+
+let perf = val('performance');
+let score = val('score');
+
+ctx.font='bold 23px Arial';
+ctx.textAlign='center';
+
+if(perf) {
+ctx.fillText(perf,820,875,300);
+}
+
+if(score) {
+ctx.fillText(score,820,915,300);
+}
+
+}
+
+
+function previewLoop() {
+
+draw();
+
+requestAnimationFrame(previewLoop);
+
+}
+
+
+video.addEventListener('loadeddata',()=>{
+$('videoStatus').textContent =
+'Template loaded. Preview is ready.';
+draw();
+});
+
+
+video.addEventListener('error',()=>{
+$('videoStatus').textContent =
+'Could not load template.mp4. Check filename and location.';
+});
+
+video.load();
+
+previewLoop();
+
+
+// EXTRACT HOMEWORK INFORMATION
+
+function parseInstruction() {
+
+let t = val('transcript');
+
+if(!t) {
+
+$('speechStatus').textContent =
+'Please record or type an instruction first.';
+
+return;
+
+}
+
+
+let dateMatch =
+t.match(/(?:today is|date is)\s+([^,.]+)/i);
+
+if(dateMatch) {
+$('date').value = dateMatch[1].trim();
+}
+
+
+let nameMatch =
+t.match(/(?:homework for|for)\s+([A-Z][a-z]+(?:\s+[A-Z][a-z]+)?)/i);
+
+if(nameMatch) {
+$('student').value = nameMatch[1].trim();
+}
+
+
+let classMatch =
+t.match(/class\s*(?:number\s*)?([0-9]{1,2})/i);
+
+if(classMatch) {
+$('className').value = classMatch[1];
+}
+
+
+let subjects = [
+'Mathematics',
+'Maths',
+'Science',
+'English',
+'History',
+'Geography',
+'Physics',
+'Chemistry',
+'Biology',
+'Computer'
 ];
 
-const sub=subs.find(s=>new RegExp('\\b'+s+'\\b','i').test(t));
+let found = subjects.find(s=>
+new RegExp('\\b'+s+'\\b','i').test(t)
+);
 
-if(sub)$('subject').value=sub;
+if(found) {
+$('subject').value = found;
+}
 
-const topic=m(/\b(?:topic|chapter)\s*(?:is|:|-)?\s*([^.;]+)/i);
 
-let names=m(/\b(?:for|students?)\s+([A-Z][a-z]+(?:\s*(?:,|and|&)\s*[A-Z][a-z]+)*)/);
+let hw = t
+.replace(/^(today is\s+[^,.]+[,.]?\s*)/i,'')
+.replace(/^(the\s+)?homework\s+for\s+/i,'');
 
-if(names)$('students').value=names;
+if(nameMatch) {
 
-const prev=m(/\bprevious homework\s*(?:status)?\s*(?:is|:|-)?\s*([^.;]+)/i);
-
-if(prev)$('previous').value=prev;
-
-const due=m(/\b(?:submit|submission|due)\s*(?:on|by)?\s*([^.;]+)/i);
-
-let task=m(/(?:today'?s homework(?: tasks?)?|homework|assignment)\s*(?:is|:|-)?\s*(.+?)(?=\s+(?:submit|submission|due|participation|understanding|behaviour|behavior)\b|$)/i);
-
-if(!task)task=t;
-
-$('tasks').value=
-(topic?'Topic: '+topic+'\n':'')+
-task+
-(due?'\nSubmission: '+due:'');
-
-const p=m(/\b(?:participation|understanding|behavio[u]?r)\s+\d{1,3}[^.]*$/i);
-
-if(p)$('performance').value=p;
-
-$('status').textContent='Fields filled. Review and update the template.';
-
-render();
+hw = hw.replace(
+new RegExp(
+'^'+nameMatch[1].replace(/[.*+?^${}()|[\]\\]/g,'\\$&')+
+'\\s*(?:will be|is)?\\s*',
+'i'
+),
+'');
 
 }
 
-function esc(s){
-return String(s||'').replace(/[&<>"']/g,c=>({
-'&':'&amp;',
-'<':'&lt;',
-'>':'&gt;',
-'"':'&quot;',
-"'":'&#39;'
-}[c]));
+if(classMatch) {
+hw = hw.replace(/class\s*[0-9]{1,2}[,.]?/i,'');
 }
 
-function render(){
+if(found) {
+hw = hw.replace(new RegExp('\\b'+found+'\\b','i'),'');
+}
 
-const students=$('students').value
-.split(/,| and | & /i)
-.map(s=>s.trim())
-.filter(Boolean);
+hw = hw.replace(/^will be\s*/i,'').trim();
 
-const names=students.length?students:['Student'];
+if(hw) {
+$('homework').value = hw;
+}
 
-const html=names.map(name=>`
+$('speechStatus').textContent =
+'Details extracted. Please review every field before generating.';
 
-<article class="paper">
-
-<div class="over date">${esc($('date').value)}</div>
-
-<div class="over student">${esc(name)}</div>
-
-<div class="over class">${esc($('className').value)}</div>
-
-<div class="over subject">${esc($('subject').value)}</div>
-
-<div class="over previous">${esc($('previous').value)}</div>
-
-<div class="over tasks">${esc($('tasks').value)}</div>
-
-<div class="over performance">${esc($('performance').value)}</div>
-
-</article>
-
-`).join('');
-
-$('output').innerHTML=html;
-
-$('print').disabled=false;
+draw();
 
 }
 
-$('make').onclick=extract;
+$('extractBtn').onclick = parseInstruction;
 
-$('update').onclick=render;
 
-$('print').onclick=()=>window.print();
+// VOICE RECOGNITION
 
-$('clear').onclick=()=>{
+const SpeechRecognition =
+window.SpeechRecognition ||
+window.webkitSpeechRecognition;
+
+if(SpeechRecognition) {
+
+recognition = new SpeechRecognition();
+
+recognition.lang = 'en-IN';
+recognition.continuous = true;
+recognition.interimResults = true;
+
+recognition.onresult = e => {
+
+let text = '';
+
+for(let i=0;i<e.results.length;i++) {
+
+text += e.results[i][0].transcript +
+(e.results[i].isFinal ? ' ' : '');
+
+}
+
+$('transcript').value = text;
+
+};
+
+recognition.onerror = e => {
+
+$('speechStatus').textContent =
+'Speech recognition issue: '+e.error;
+
+};
+
+recognition.onend = () => {
+
+$('startBtn').disabled = false;
+$('stopBtn').disabled = true;
+
+$('speechStatus').textContent =
+'Recording stopped. Tap Extract Details.';
+
+};
+
+}
+
+
+$('startBtn').onclick = () => {
+
+if(!recognition) {
+
+$('speechStatus').textContent =
+'Speech recognition is not supported. Try Chrome or type your instruction.';
+
+return;
+
+}
+
+try {
+
+$('transcript').value = '';
+
+recognition.start();
+
+$('startBtn').disabled = true;
+$('stopBtn').disabled = false;
+
+$('speechStatus').textContent =
+'Listening... Speak clearly.';
+
+} catch(e) {
+
+$('speechStatus').textContent =
+'Could not start microphone. Check browser permission.';
+
+}
+
+};
+
+
+$('stopBtn').onclick = () => {
+
+if(recognition) {
+recognition.stop();
+}
+
+};
+
+
+$('previewBtn').onclick = draw;
+
 
 [
-'instruction','students','className',
-'subject','previous','performance','tasks'
-].forEach(id=>$(id).value='');
+'date',
+'student',
+'className',
+'subject',
+'previous',
+'homework',
+'performance',
+'score'
+].forEach(id=>{
 
-$('date').value=today();
+$(id).addEventListener('input',draw);
 
-$('output').innerHTML=
-'<p class="help controls">Fill the instruction above to preview the original homework design.</p>';
+});
 
-$('print').disabled=true;
 
-$('status').textContent='Cleared.';
+// GENERATE VIDEO
 
-};
+$('generateBtn').onclick = async () => {
 
-$('mic').onclick=()=>{
+if(!video.videoWidth) {
 
-const SR=window.SpeechRecognition||window.webkitSpeechRecognition;
+$('videoStatus').textContent =
+'Template is not loaded. Check template.mp4.';
 
-if(!SR){
-$('status').textContent='Voice recognition unavailable. Please type the instruction.';
 return;
+
 }
 
-const r=new SR();
+if(!canvas.captureStream || !window.MediaRecorder) {
 
-r.lang='en-IN';
-r.continuous=false;
-r.interimResults=false;
+$('videoStatus').textContent =
+'Video recording is not supported. Try Chrome on Android.';
 
-r.onresult=e=>{
+return;
 
-$('instruction').value=(
-$('instruction').value+' '+
-e.results[0][0].transcript
-).trim();
+}
 
-$('status').textContent='Speech captured. Tap Fill Homework Template.';
+$('generateBtn').disabled = true;
+
+$('videoStatus').textContent =
+'Generating a 10-second animated homework video...';
+
+video.currentTime = 0;
+
+await video.play();
+
+draw();
+
+let stream = canvas.captureStream(30);
+
+let chunks = [];
+
+let mime =
+MediaRecorder.isTypeSupported('video/webm;codecs=vp9')
+? 'video/webm;codecs=vp9'
+: 'video/webm';
+
+let rec = new MediaRecorder(stream,{
+mimeType:mime
+});
+
+rec.ondataavailable = e => {
+
+if(e.data.size) {
+chunks.push(e.data);
+}
 
 };
 
-r.onerror=e=>{
-$('status').textContent='Microphone error: '+e.error;
+rec.onstop = () => {
+
+recordedBlob = new Blob(chunks,{
+type:'video/webm'
+});
+
+let url = URL.createObjectURL(recordedBlob);
+
+$('resultVideo').src = url;
+
+$('resultVideo').style.display = 'block';
+
+$('downloadBtn').disabled = false;
+
+$('videoStatus').textContent =
+'Video created. Save Video downloads a WebM file.';
+
+$('generateBtn').disabled = false;
+
+stream.getTracks().forEach(t=>t.stop());
+
+video.pause();
+
 };
 
-r.start();
+rec.start();
 
-$('status').textContent='Listening...';
+setTimeout(()=>{
+rec.stop();
+},10000);
+
+};
+
+
+// SAVE VIDEO
+
+$('downloadBtn').onclick = () => {
+
+if(!recordedBlob) return;
+
+let a = document.createElement('a');
+
+a.href = URL.createObjectURL(recordedBlob);
+
+a.download =
+'Wonder-Classes-'+
+(val('student') || 'Homework').replace(/[^a-z0-9_-]/gi,'_')+
+'.webm';
+
+a.click();
+
+};
+
+
+// PRINT / PDF
+
+$('pdfBtn').onclick = () => {
+
+draw();
+
+window.print();
 
 };
 
 </script>
+
+
+<style>
+
+@media print {
+
+body {
+background:white;
+}
+
+.head,
+.panel>h2,
+.panel>p,
+.panel>.btns,
+.panel>label,
+.panel>input,
+.panel>textarea,
+.panel>.row,
+.panel>.status,
+footer,
+#sourceVideo,
+#resultVideo {
+display:none!important;
+}
+
+.panel {
+box-shadow:none;
+margin:0;
+padding:0;
+}
+
+.preview {
+width:100%;
+max-width:none;
+margin:0;
+}
+
+canvas {
+width:100%!important;
+height:auto!important;
+}
+
+.wrap {
+padding:0;
+}
+
+}
+
+</style>
 
 </body>
 </html>
