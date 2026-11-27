@@ -571,11 +571,11 @@ function drawCard() {
 
 
     // HOMEWORK STATUS
-    // Moved 5 cm further right from the previous version
+    // Positioned near the right edge while keeping text visible
 
     const isDone = getValue("previousStatus") === "done";
 
-    const circleX = 677;
+    const circleX = 930;
     const circleY = 695;
 
     ctx.beginPath();
@@ -590,7 +590,7 @@ function drawCard() {
 
     drawText(
         isDone ? "DONE" : "NOT DONE",
-        705,
+        958,
         695,
         21,
         isDone ? "#168b4b" : "#d83232",
@@ -623,7 +623,7 @@ function drawCard() {
 
 
     // CLASS PERFORMANCE
-    // Moved 3 cm further down and 1 cm further left
+    // Preserved at the previously approved positions
 
     drawPerformanceBar(
         "Academic Performance",
