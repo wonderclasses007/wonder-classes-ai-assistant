@@ -6,145 +6,145 @@
 <title>Wonder Classes | AI Homework Assistant</title>
 
 <style>
-:root{
---navy:#102d50;
---teal:#0796a8;
---gold:#c18a25;
---ink:#173b54;
+:root {
+  --navy:#102d50;
+  --teal:#0796a8;
+  --gold:#c18a25;
+  --ink:#173b54;
 }
 
-*{box-sizing:border-box}
+* { box-sizing:border-box; }
 
-body{
-margin:0;
-background:#f2f5f8;
-color:#172638;
-font-family:Arial,sans-serif;
+body {
+  margin:0;
+  background:#f2f5f8;
+  color:#172638;
+  font-family:Arial,sans-serif;
 }
 
-.wrap{
-max-width:1000px;
-margin:auto;
-padding:18px;
+.wrap {
+  max-width:1000px;
+  margin:auto;
+  padding:18px;
 }
 
-.head{
-background:linear-gradient(120deg,#102d50,#075b72);
-color:#fff;
-padding:20px;
-border-radius:16px;
+.head {
+  background:linear-gradient(120deg,#102d50,#075b72);
+  color:#fff;
+  padding:20px;
+  border-radius:16px;
 }
 
-.head h1{margin:0 0 6px;font-size:24px}
-.head p{margin:0;opacity:.9}
+.head h1 { margin:0 0 6px; font-size:24px; }
+.head p { margin:0; opacity:.9; }
 
-.panel{
-background:#fff;
-padding:18px;
-border-radius:14px;
-margin-top:16px;
-box-shadow:0 3px 15px #132b4512;
+.panel {
+  background:#fff;
+  padding:18px;
+  border-radius:14px;
+  margin-top:16px;
+  box-shadow:0 3px 15px #132b4512;
 }
 
-.row{
-display:grid;
-grid-template-columns:repeat(2,minmax(0,1fr));
-gap:12px;
+.row {
+  display:grid;
+  grid-template-columns:repeat(2,minmax(0,1fr));
+  gap:12px;
 }
 
-.row3{
-display:grid;
-grid-template-columns:repeat(3,minmax(0,1fr));
-gap:12px;
+.row3 {
+  display:grid;
+  grid-template-columns:repeat(3,minmax(0,1fr));
+  gap:12px;
 }
 
-label{
-font-weight:700;
-font-size:13px;
-display:block;
-margin:8px 0 5px;
+label {
+  font-weight:700;
+  font-size:13px;
+  display:block;
+  margin:8px 0 5px;
 }
 
-input,textarea,select{
-width:100%;
-padding:12px;
-border:1px solid #cbd5df;
-border-radius:9px;
-font:15px Arial;
-background:#fff;
+input,textarea,select {
+  width:100%;
+  padding:12px;
+  border:1px solid #cbd5df;
+  border-radius:9px;
+  font:15px Arial;
+  background:#fff;
 }
 
-textarea{
-min-height:90px;
-resize:vertical;
+textarea {
+  min-height:90px;
+  resize:vertical;
 }
 
-.btns{
-display:flex;
-flex-wrap:wrap;
-gap:10px;
-margin-top:14px;
+.btns {
+  display:flex;
+  flex-wrap:wrap;
+  gap:10px;
+  margin-top:14px;
 }
 
-button{
-border:0;
-border-radius:9px;
-padding:12px 16px;
-background:var(--teal);
-color:#fff;
-font-weight:700;
-font-size:15px;
-cursor:pointer;
+button {
+  border:0;
+  border-radius:9px;
+  padding:12px 16px;
+  background:var(--teal);
+  color:#fff;
+  font-weight:700;
+  font-size:15px;
+  cursor:pointer;
 }
 
-button.secondary{background:var(--navy)}
-button.gold{background:#a97514}
-button:disabled{opacity:.5}
+button.secondary { background:var(--navy); }
+button.gold { background:#a97514; }
+button:disabled { opacity:.5; }
 
-.status{
-font-size:13px;
-color:#526273;
-margin-top:10px;
-white-space:pre-wrap;
+.status {
+  font-size:13px;
+  color:#526273;
+  margin-top:10px;
+  white-space:pre-wrap;
 }
 
-.preview{
-width:min(100%,430px);
-margin:12px auto 0;
-background:#eee;
-border-radius:10px;
-overflow:hidden;
+.preview {
+  width:min(100%,430px);
+  margin:12px auto 0;
+  background:#eee;
+  border-radius:10px;
+  overflow:hidden;
 }
 
-.preview canvas{
-width:100%;
-display:block;
+.preview canvas {
+  width:100%;
+  display:block;
 }
 
-.small{
-font-size:12px;
-color:#607080;
-line-height:1.5;
+.small {
+  font-size:12px;
+  color:#607080;
+  line-height:1.5;
 }
 
-.wide{grid-column:1/-1}
+.wide { grid-column:1/-1; }
 
-.performance-card{
-border:1px solid #dbe4eb;
-border-radius:12px;
-padding:12px;
-background:#f8fbfd;
+.performance-card {
+  border:1px solid #dbe4eb;
+  border-radius:12px;
+  padding:12px;
+  background:#f8fbfd;
 }
 
-.performance-card h3{
-margin:0 0 4px;
-color:var(--navy);
-font-size:14px;
+.performance-card h3 {
+  margin:0 0 4px;
+  color:var(--navy);
+  font-size:14px;
 }
 
-@media(max-width:600px){
-.row,.row3{grid-template-columns:1fr}
-.head h1{font-size:21px}
+@media(max-width:600px) {
+  .row,.row3 { grid-template-columns:1fr; }
+  .head h1 { font-size:21px; }
 }
 </style>
 </head>
@@ -162,21 +162,18 @@ font-size:14px;
 
 <p class="small">
 Tap Start Recording and speak naturally.
-You can also type your instructions.
+You can also type your instruction.
 </p>
 
 <div class="btns">
 <button id="startBtn">🎙 Start Recording</button>
-<button class="secondary" id="stopBtn" disabled>
-Stop Recording
-</button>
+<button class="secondary" id="stopBtn" disabled>Stop Recording</button>
 </div>
 
 <label for="transcript">Recognised / typed instruction</label>
 
 <textarea id="transcript"
-placeholder="Example: Today is 28 November. Rahul, Class 10, Mathematics. Previous homework done. Complete Exercise 6.2, Questions 1 to 5.">
-</textarea>
+placeholder="Example: Today is 28 November. Rahul, Class 10, Mathematics. Previous homework done. Complete Exercise 6.2, Questions 1 to 5."></textarea>
 
 <div class="btns">
 <button id="extractBtn" class="gold">
@@ -186,7 +183,6 @@ Extract details from instruction
 
 <div id="speechStatus" class="status">Ready.</div>
 </section>
-
 
 <section class="panel">
 <h2>2. Check and edit homework details</h2>
@@ -215,7 +211,6 @@ Extract details from instruction
 
 <div class="wide">
 <label for="previous">Previous homework status</label>
-
 <select id="previous">
 <option value="">Select status</option>
 <option value="done">Homework Done</option>
@@ -226,8 +221,7 @@ Extract details from instruction
 
 <div class="wide">
 <label for="homework">Today's homework tasks</label>
-<textarea id="homework"
-placeholder="Enter today's homework"></textarea>
+<textarea id="homework" placeholder="Enter today's homework"></textarea>
 </div>
 
 </div>
@@ -243,30 +237,24 @@ Scores are out of 100.
 
 <div class="performance-card">
 <h3>Attention in Class</h3>
-
 <label>Observation</label>
 <input id="attentionNote" placeholder="e.g. Very attentive">
-
 <label>Score (0–100)</label>
 <input id="attentionScore" type="number" min="0" max="100" placeholder="85">
 </div>
 
 <div class="performance-card">
 <h3>Conceptual Understanding</h3>
-
 <label>Observation</label>
 <input id="understandingNote" placeholder="e.g. Good clarity">
-
 <label>Score (0–100)</label>
 <input id="understandingScore" type="number" min="0" max="100" placeholder="90">
 </div>
 
 <div class="performance-card">
 <h3>Class Participation</h3>
-
 <label>Observation</label>
 <input id="participationNote" placeholder="e.g. Actively participated">
-
 <label>Score (0–100)</label>
 <input id="participationScore" type="number" min="0" max="100" placeholder="75">
 </div>
@@ -274,12 +262,10 @@ Scores are out of 100.
 </div>
 
 <label for="parentNote">Parent's note (optional)</label>
-
 <input id="parentNote"
 placeholder="Kindly ensure the assigned homework is completed before the next class.">
 
 </section>
-
 
 <section class="panel">
 <h2>3. Preview and create your homework video</h2>
@@ -289,39 +275,22 @@ Keep <b>template.mp4</b> in the same GitHub repository folder as this index.html
 </p>
 
 <div class="btns">
-
 <button id="previewBtn">Refresh Preview</button>
-
-<button class="secondary" id="generateBtn">
-Generate Video
-</button>
-
-<button class="gold" id="downloadBtn" disabled>
-Save Video
-</button>
-
-<button class="secondary" id="pdfBtn">
-Print / Save PDF
-</button>
-
+<button class="secondary" id="generateBtn">Generate Video</button>
+<button class="gold" id="downloadBtn" disabled>Save Video</button>
+<button class="secondary" id="pdfBtn">Print / Save PDF</button>
 </div>
 
 <div class="preview">
 <canvas id="canvas" width="1080" height="1350"></canvas>
 </div>
 
-<div id="videoStatus" class="status">
-Loading template…
-</div>
+<div id="videoStatus" class="status">Loading template…</div>
 
-<video id="sourceVideo"
-src="template.mp4"
-muted playsinline loop
-style="display:none">
-</video>
+<video id="sourceVideo" src="template.mp4"
+muted playsinline loop style="display:none"></video>
 
-<video id="resultVideo"
-controls playsinline
+<video id="resultVideo" controls playsinline
 style="display:none;width:min(100%,430px);margin:12px auto">
 </video>
 
@@ -333,66 +302,54 @@ Wonder Classes · Education that builds knowledge, confidence & character.
 
 </main>
 
-
 <script>
 'use strict';
 
-const $=id=>document.getElementById(id);
+const $ = id => document.getElementById(id);
+const video = $('sourceVideo');
+const canvas = $('canvas');
+const ctx = canvas.getContext('2d');
 
-const video=$('sourceVideo');
-const canvas=$('canvas');
-const ctx=canvas.getContext('2d');
+let recognition = null;
+let recordedBlob = null;
 
-let recognition=null;
-let recordedBlob=null;
-
-$('date').value=new Intl.DateTimeFormat('en-GB',{
+$('date').value = new Intl.DateTimeFormat('en-GB',{
 day:'2-digit',
 month:'long',
 year:'numeric'
 }).format(new Date());
 
-function val(id){
+function val(id) {
 return $(id).value.trim();
 }
 
-function wrap(text,maxWidth,font){
+function wrap(text,maxWidth,font) {
+ctx.font = font;
+const words = String(text||'').split(/\s+/).filter(Boolean);
+let lines = [], line = '';
 
-ctx.font=font;
+for(const word of words) {
+const test = line ? line+' '+word : word;
 
-const words=String(text||'').split(/\s+/).filter(Boolean);
-
-let lines=[],line='';
-
-for(const word of words){
-
-const test=line?line+' '+word:word;
-
-if(ctx.measureText(test).width>maxWidth&&line){
+if(ctx.measureText(test).width > maxWidth && line) {
 lines.push(line);
-line=word;
-}else{
-line=test;
+line = word;
+} else {
+line = test;
+}
 }
 
-}
-
-if(line)lines.push(line);
-
+if(line) lines.push(line);
 return lines;
 }
 
-function drawText(
-text,x,y,maxWidth,font,lineHeight,maxLines,
-align='left',color='#173b54'
-){
+function drawText(text,x,y,maxWidth,font,lineHeight,maxLines,align='left',color='#173b54') {
+ctx.fillStyle = color;
+ctx.font = font;
+ctx.textAlign = align;
+ctx.textBaseline = 'middle';
 
-ctx.fillStyle=color;
-ctx.font=font;
-ctx.textAlign=align;
-ctx.textBaseline='middle';
-
-const lines=wrap(text,maxWidth,font).slice(0,maxLines);
+const lines = wrap(text,maxWidth,font).slice(0,maxLines);
 
 lines.forEach((line,i)=>{
 ctx.fillText(line,x,y+i*lineHeight,maxWidth);
@@ -401,22 +358,17 @@ ctx.fillText(line,x,y+i*lineHeight,maxWidth);
 return lines.length;
 }
 
+function draw() {
 
-function draw(){
-
-if(video.readyState>=2){
+if(video.readyState >= 2) {
 ctx.drawImage(video,0,0,1080,1350);
-}else{
-
+} else {
 ctx.fillStyle='#fff';
 ctx.fillRect(0,0,1080,1350);
-
 ctx.fillStyle='#123';
 ctx.font='bold 38px Arial';
-
 ctx.fillText('Loading template.mp4…',300,650);
 }
-
 
 // STUDENT INFORMATION
 
@@ -432,30 +384,38 @@ ctx.fillText(val('subject'),940,455,205);
 
 
 // PREVIOUS HOMEWORK STATUS
+// GREEN, RED OR YELLOW TICK MARK INSIDE WHITEBOARD
 
-const status=val('previous');
+const status = val('previous');
 
-if(status){
+if(status) {
 
-const label=
-status==='done'?'HOMEWORK DONE':
-status==='notdone'?'HOMEWORK NOT DONE':
+const label =
+status === 'done' ? 'HOMEWORK DONE' :
+status === 'notdone' ? 'HOMEWORK NOT DONE' :
 'PARTIALLY COMPLETED';
 
-ctx.beginPath();
-
-ctx.arc(755,656,13,0,Math.PI*2);
-
-ctx.fillStyle=
-status==='done'?'#20a64a':
-status==='notdone'?'#e53935':
+const tickColor =
+status === 'done' ? '#20a64a' :
+status === 'notdone' ? '#e53935' :
 '#e0a21b';
 
-ctx.fill();
+// TICK MARK — NO DOT OR CIRCLE
 
-ctx.strokeStyle='#fff';
-ctx.lineWidth=3;
+ctx.save();
+
+ctx.beginPath();
+ctx.moveTo(740,656);
+ctx.lineTo(752,668);
+ctx.lineTo(775,640);
+
+ctx.strokeStyle = tickColor;
+ctx.lineWidth = 9;
+ctx.lineCap = 'round';
+ctx.lineJoin = 'round';
 ctx.stroke();
+
+ctx.restore();
 
 drawText(
 label,
@@ -474,10 +434,9 @@ label,
 
 // TODAY'S HOMEWORK
 
-const task=val('homework');
+const task = val('homework');
 
-if(task){
-
+if(task) {
 drawText(
 task,
 105,
@@ -489,13 +448,12 @@ task,
 'left',
 '#173b54'
 );
-
 }
 
 
-// CLASS PERFORMANCE
+// CLASS PERFORMANCE — THREE PARAMETERS
 
-const metrics=[
+const metrics = [
 
 ['Attention',val('attentionNote'),val('attentionScore')],
 
@@ -505,31 +463,27 @@ const metrics=[
 
 ];
 
-const x=690;
-const barW=300;
-const ys=[900,1035,1170];
+const x = 690;
+const barW = 300;
+const ys = [900,1035,1170];
 
 metrics.forEach((m,i)=>{
 
-const y=ys[i];
+const y = ys[i];
 
-const score=Math.max(0,Math.min(100,Number(m[2])||0));
+const score = Math.max(0,Math.min(100,Number(m[2])||0));
 
 ctx.textAlign='left';
 ctx.textBaseline='middle';
-
 ctx.fillStyle='#173b54';
 ctx.font='bold 21px Arial';
 
 ctx.fillText(m[0],x,y,barW);
 
-if(m[1]){
-
+if(m[1]) {
 ctx.font='17px Arial';
 ctx.fillStyle='#31556b';
-
 ctx.fillText(m[1],x,y+29,barW);
-
 }
 
 ctx.fillStyle='rgba(255,255,255,.9)';
@@ -540,26 +494,20 @@ ctx.fillRect(x,y+48,barW*score/100,15);
 
 ctx.strokeStyle='#0796a8';
 ctx.lineWidth=2;
-
 ctx.strokeRect(x,y+48,barW,15);
 
 ctx.font='bold 17px Arial';
 ctx.fillStyle='#173b54';
 ctx.textAlign='right';
 
-ctx.fillText(
-m[2]?score+'%':'—',
-x+barW,
-y+82,
-barW
-);
+ctx.fillText(m[2] ? score+'%' : '—',x+barW,y+82,barW);
 
 });
 
 
 // PARENT'S NOTE
 
-if(val('parentNote')){
+if(val('parentNote')) {
 
 ctx.fillStyle='#fff';
 ctx.fillRect(115,1308,850,35);
@@ -580,12 +528,10 @@ val('parentNote'),
 
 }
 
-
-function previewLoop(){
+function previewLoop() {
 draw();
 requestAnimationFrame(previewLoop);
 }
-
 
 video.addEventListener('loadeddata',()=>{
 $('videoStatus').textContent='Template loaded. Preview is ready.';
@@ -603,26 +549,23 @@ previewLoop();
 
 // VOICE EXTRACTION
 
-function parseInstruction(){
+function parseInstruction() {
 
-const t=val('transcript');
+const t = val('transcript');
 
-if(!t){
+if(!t) {
 $('speechStatus').textContent='Please record or type an instruction first.';
 return;
 }
 
 const dateMatch=t.match(/(?:today is|date is)\s+([^,.]+)/i);
-
-if(dateMatch)$('date').value=dateMatch[1].trim();
+if(dateMatch) $('date').value=dateMatch[1].trim();
 
 const nameMatch=t.match(/(?:homework for|for)\s+([A-Z][a-z]+(?:\s+[A-Z][a-z]+)?)/i);
-
-if(nameMatch)$('student').value=nameMatch[1].trim();
+if(nameMatch) $('student').value=nameMatch[1].trim();
 
 const classMatch=t.match(/class\s*(?:number\s*)?([0-9]{1,2})/i);
-
-if(classMatch)$('className').value=classMatch[1];
+if(classMatch) $('className').value=classMatch[1];
 
 const subjects=[
 'Mathematics','Maths','Science','English',
@@ -634,18 +577,18 @@ const found=subjects.find(s=>
 new RegExp('\\b'+s+'\\b','i').test(t)
 );
 
-if(found)$('subject').value=found;
+if(found) $('subject').value=found;
 
 
-// PREVIOUS HOMEWORK
+// PREVIOUS HOMEWORK STATUS
 
-if(/homework\s+(?:is\s+)?done|completed/i.test(t)){
+if(/homework\s+(?:is\s+)?done|completed/i.test(t)) {
 $('previous').value='done';
 }
-else if(/homework\s+(?:is\s+)?not done|not completed|incomplete/i.test(t)){
+else if(/homework\s+(?:is\s+)?not done|not completed|incomplete/i.test(t)) {
 $('previous').value='notdone';
 }
-else if(/partially completed/i.test(t)){
+else if(/partially completed/i.test(t)) {
 $('previous').value='partial';
 }
 
@@ -656,8 +599,7 @@ let hw=t
 .replace(/^(today is\s+[^,.]+[,.]?\s*)/i,'')
 .replace(/^(the\s+)?homework\s+for\s+/i,'');
 
-if(nameMatch){
-
+if(nameMatch) {
 hw=hw.replace(
 new RegExp(
 '^'+nameMatch[1].replace(/[.*+?^${}()|[\]\\]/g,'\\$&')+
@@ -665,14 +607,13 @@ new RegExp(
 'i'
 ),
 '');
-
 }
 
-if(classMatch){
+if(classMatch) {
 hw=hw.replace(/class\s*[0-9]{1,2}[,.]?/i,'');
 }
 
-if(found){
+if(found) {
 hw=hw.replace(new RegExp('\\b'+found+'\\b','i'),'');
 }
 
@@ -681,7 +622,7 @@ hw=hw
 .replace(/^will be\s*/i,'')
 .trim();
 
-if(hw)$('homework').value=hw;
+if(hw) $('homework').value=hw;
 
 $('speechStatus').textContent=
 'Details extracted. Please review every field before generating.';
@@ -695,12 +636,12 @@ $('extractBtn').onclick=parseInstruction;
 
 // SPEECH RECOGNITION
 
-const SpeechRecognition=
-window.SpeechRecognition||window.webkitSpeechRecognition;
+const SpeechRecognition =
+window.SpeechRecognition || window.webkitSpeechRecognition;
 
-if(SpeechRecognition){
+if(SpeechRecognition) {
 
-recognition=new SpeechRecognition();
+recognition = new SpeechRecognition();
 
 recognition.lang='en-IN';
 recognition.continuous=true;
@@ -710,11 +651,9 @@ recognition.onresult=e=>{
 
 let text='';
 
-for(let i=0;i<e.results.length;i++){
-
+for(let i=0;i<e.results.length;i++) {
 text+=e.results[i][0].transcript+
-(e.results[i].isFinal?' ':' ');
-
+(e.results[i].isFinal?' ':'');
 }
 
 $('transcript').value=text;
@@ -722,41 +661,31 @@ $('transcript').value=text;
 };
 
 recognition.onerror=e=>{
-
 $('speechStatus').textContent=
 'Speech recognition issue: '+e.error+
 '. You can type the instruction instead.';
-
 };
 
 recognition.onend=()=>{
-
 $('startBtn').disabled=false;
 $('stopBtn').disabled=true;
-
 $('speechStatus').textContent=
 'Recording stopped. Tap Extract details.';
-
 };
 
 }
 
-
 $('startBtn').onclick=()=>{
 
-if(!recognition){
-
+if(!recognition) {
 $('speechStatus').textContent=
 'Speech recognition is not supported. Try Chrome or type your instruction.';
-
 return;
-
 }
 
-try{
+try {
 
 $('transcript').value='';
-
 recognition.start();
 
 $('startBtn').disabled=true;
@@ -764,7 +693,7 @@ $('stopBtn').disabled=false;
 
 $('speechStatus').textContent='Listening… Speak clearly.';
 
-}catch(e){
+} catch(e) {
 
 $('speechStatus').textContent=
 'Could not start microphone. Check browser microphone permission.';
@@ -773,13 +702,9 @@ $('speechStatus').textContent=
 
 };
 
-
 $('stopBtn').onclick=()=>{
-
-if(recognition)recognition.stop();
-
+if(recognition) recognition.stop();
 };
-
 
 $('previewBtn').onclick=draw;
 
@@ -791,11 +716,8 @@ $('previewBtn').onclick=draw;
 'homework','attentionNote','attentionScore',
 'understandingNote','understandingScore',
 'participationNote','participationScore','parentNote'
-
 ].forEach(id=>{
-
 $(id).addEventListener('input',draw);
-
 });
 
 
@@ -803,22 +725,16 @@ $(id).addEventListener('input',draw);
 
 $('generateBtn').onclick=async()=>{
 
-if(!video.videoWidth){
-
+if(!video.videoWidth) {
 $('videoStatus').textContent=
 'Template is not loaded. Confirm template.mp4 is beside index.html.';
-
 return;
-
 }
 
-if(!canvas.captureStream||!window.MediaRecorder){
-
+if(!canvas.captureStream || !window.MediaRecorder) {
 $('videoStatus').textContent=
 'Video recording is not supported. Try Chrome on Android.';
-
 return;
-
 }
 
 $('generateBtn').disabled=true;
@@ -829,14 +745,12 @@ $('videoStatus').textContent=
 video.currentTime=0;
 
 await video.play();
-
 draw();
 
 const stream=canvas.captureStream(30);
-
 const chunks=[];
 
-const mime=
+const mime =
 MediaRecorder.isTypeSupported('video/webm;codecs=vp9')
 ?'video/webm;codecs=vp9'
 :'video/webm';
@@ -844,9 +758,7 @@ MediaRecorder.isTypeSupported('video/webm;codecs=vp9')
 const rec=new MediaRecorder(stream,{mimeType:mime});
 
 rec.ondataavailable=e=>{
-
-if(e.data.size)chunks.push(e.data);
-
+if(e.data.size) chunks.push(e.data);
 };
 
 rec.onstop=()=>{
@@ -882,7 +794,7 @@ setTimeout(()=>rec.stop(),10000);
 
 $('downloadBtn').onclick=()=>{
 
-if(!recordedBlob)return;
+if(!recordedBlob) return;
 
 const a=document.createElement('a');
 
@@ -900,18 +812,16 @@ a.click();
 // PRINT / PDF
 
 $('pdfBtn').onclick=()=>{
-
 draw();
 window.print();
-
 };
 
 </script>
 
 <style>
-@media print{
+@media print {
 
-body{background:#fff}
+body { background:#fff; }
 
 .head,
 .panel>h2,
@@ -925,28 +835,28 @@ body{background:#fff}
 .panel>.status,
 footer,
 #sourceVideo,
-#resultVideo{
+#resultVideo {
 display:none!important;
 }
 
-.panel{
+.panel {
 box-shadow:none;
 margin:0;
 padding:0;
 }
 
-.preview{
+.preview {
 width:100%;
 max-width:none;
 margin:0;
 }
 
-canvas{
+canvas {
 width:100%!important;
 height:auto!important;
 }
 
-.wrap{padding:0}
+.wrap { padding:0; }
 
 }
 </style>
