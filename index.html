@@ -105,17 +105,9 @@ font-size:15px;
 cursor:pointer;
 }
 
-button.secondary{
-background:var(--navy);
-}
-
-button.gold{
-background:#a97514;
-}
-
-button:disabled{
-opacity:.5;
-}
+button.secondary{background:var(--navy)}
+button.gold{background:#a97514}
+button:disabled{opacity:.5}
 
 .status{
 font-size:13px;
@@ -143,9 +135,7 @@ color:#607080;
 line-height:1.5;
 }
 
-.wide{
-grid-column:1/-1;
-}
+.wide{grid-column:1/-1}
 
 .database-box{
 border:1px solid #cfe0e8;
@@ -186,12 +176,8 @@ font-size:14px;
 }
 
 @media(max-width:600px){
-.row,.row3{
-grid-template-columns:1fr;
-}
-.head h1{
-font-size:21px;
-}
+.row,.row3{grid-template-columns:1fr}
+.head h1{font-size:21px}
 }
 
 @media print{
@@ -259,7 +245,7 @@ Recognised / typed instruction
 </label>
 
 <textarea id="transcript"
-placeholder="Example: Today is 28 November. Rahul, Class 10, Mathematics. Previous homework done. Complete Exercise 6.2, Questions 1 to 5.">
+placeholder="Example: Today is 28 November. Rahul, Class 10, Mathematics. Previous homework done. Topics covered today: Linear equations. Today's task: Complete Exercise 6.2, Questions 1 to 5.">
 </textarea>
 
 <div class="btns">
@@ -298,14 +284,11 @@ Next time, simply select a student.
 
 <div class="database-actions">
 
-<input
-id="excelFile"
+<input id="excelFile"
 type="file"
-accept=".xlsx,.xls,.csv"
->
+accept=".xlsx,.xls,.csv">
 
-<button
-id="clearDatabaseBtn"
+<button id="clearDatabaseBtn"
 type="button"
 class="secondary">
 Clear saved database
@@ -332,11 +315,8 @@ Upload your Excel sheet to begin.
 <label for="student">Select student</label>
 
 <select id="student">
-<option value="">
-Upload Excel, then select a student
-</option>
+<option value="">Upload Excel, then select a student</option>
 </select>
-
 </div>
 
 <div>
@@ -368,15 +348,31 @@ Previous homework status
 
 </div>
 
+
+<!-- TOPICS COVERED -->
+
+<div class="wide">
+
+<label for="topicsCovered">
+Topics Covered Today
+</label>
+
+<textarea id="topicsCovered"
+placeholder="Write a paragraph describing the topics covered during today's class."></textarea>
+
+</div>
+
+
+<!-- TODAY'S TASK -->
+
 <div class="wide">
 
 <label for="homework">
-Today's homework tasks
+Today's Task
 </label>
 
 <textarea id="homework"
-placeholder="Enter today's homework">
-</textarea>
+placeholder="Write a paragraph describing the homework or task assigned to the student."></textarea>
 
 </div>
 
@@ -539,10 +535,7 @@ confidence & character.
 </main>
 
 
-<!-- EXCEL READER -->
-
-<script src="https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js">
-</script>
+<script src="https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js"></script>
 
 
 <script>
@@ -559,6 +552,15 @@ let recognition = null;
 let recordedBlob = null;
 let animFrame = null;
 
+let isRecording = false;
+let speechSegments = [];
+let speechSessionActive = false;
+let animationStart = performance.now();
+
+
+/* =====================================
+   DATE
+===================================== */
 
 $('date').value =
 new Intl.DateTimeFormat('en-GB',{
@@ -600,7 +602,6 @@ db.createObjectStore(STORE_NAME,{keyPath:'id'});
 };
 
 req.onsuccess = ()=>resolve(req.result);
-
 req.onerror = ()=>reject(req.error);
 
 });
@@ -623,7 +624,6 @@ savedAt:new Date().toISOString()
 });
 
 tx.oncomplete = resolve;
-
 tx.onerror = ()=>reject(tx.error);
 
 });
@@ -645,7 +645,6 @@ const req = db
 .get('main');
 
 req.onsuccess = ()=>resolve(req.result);
-
 req.onerror = ()=>reject(req.error);
 
 });
@@ -668,7 +667,6 @@ const tx = db.transaction(STORE_NAME,'readwrite');
 tx.objectStore(STORE_NAME).delete('main');
 
 tx.oncomplete = resolve;
-
 tx.onerror = ()=>reject(tx.error);
 
 });
@@ -679,7 +677,7 @@ db.close();
 
 
 /* =====================================
-   EXCEL DATA PROCESSING
+   EXCEL PROCESSING
 ===================================== */
 
 function normaliseHeader(v){
@@ -700,7 +698,7 @@ throw new Error('The selected worksheet is empty.');
 const headers = rows[0].map(normaliseHeader);
 
 const find = names =>
-headers.findIndex(h => names.includes(h));
+headers.findIndex(h=>names.includes(h));
 
 const ni = find([
 'studentname','name','student'
@@ -714,15 +712,13 @@ const si = find([
 'subject','subjects'
 ]);
 
-
-if(ni < 0 || ci < 0 || si < 0){
+if(ni<0 || ci<0 || si<0){
 
 throw new Error(
 'Please use column headings: Student Name, Class, Subject.'
 );
 
 }
-
 
 const records = rows.slice(1)
 
@@ -747,7 +743,6 @@ throw new Error(
 
 }
 
-
 const unique = new Map();
 
 records.forEach(r=>{
@@ -758,7 +753,6 @@ r
 );
 
 });
-
 
 return [...unique.values()].sort(
 (a,b)=>a.name.localeCompare(b.name)
@@ -771,7 +765,7 @@ return [...unique.values()].sort(
    STUDENT DROPDOWN
 ===================================== */
 
-function renderStudentOptions(selectedName=''){
+function renderStudentOptions(){
 
 const select = $('student');
 
@@ -782,14 +776,10 @@ studentRecords.forEach((r,i)=>{
 
 const option = document.createElement('option');
 
-option.value = String(i);
+option.value=String(i);
 
-option.textContent =
+option.textContent=
 r.name+' — '+r.className+' — '+r.subject;
-
-if(r.name === selectedName){
-option.selected = true;
-}
 
 select.appendChild(option);
 
@@ -800,17 +790,15 @@ select.appendChild(option);
 
 function fillStudentDetails(){
 
-const i = $('student').value;
+const i=$('student').value;
 
-if(i === '' || !studentRecords[Number(i)]){
-return;
-}
+if(i==='' || !studentRecords[Number(i)])return;
 
-const r = studentRecords[Number(i)];
+const r=studentRecords[Number(i)];
 
-$('className').value = r.className;
+$('className').value=r.className;
 
-$('subject').value = r.subject;
+$('subject').value=r.subject;
 
 draw();
 
@@ -818,7 +806,7 @@ draw();
 
 
 /* =====================================
-   UPLOAD EXCEL
+   EXCEL UPLOAD
 ===================================== */
 
 async function handleExcelUpload(file){
@@ -835,26 +823,25 @@ throw new Error(
 
 }
 
-const data = await file.arrayBuffer();
+const data=await file.arrayBuffer();
 
-const workbook = XLSX.read(data,{type:'array'});
+const workbook=XLSX.read(data,{type:'array'});
 
-const worksheet =
+const worksheet=
 workbook.Sheets[workbook.SheetNames[0]];
 
-const rows =
-XLSX.utils.sheet_to_json(
+const rows=XLSX.utils.sheet_to_json(
 worksheet,
 {header:1,defval:''}
 );
 
-studentRecords = importRows(rows);
+studentRecords=importRows(rows);
 
 await saveStudentRecords(studentRecords);
 
 renderStudentOptions();
 
-$('databaseStatus').textContent =
+$('databaseStatus').textContent=
 'Successfully imported and saved '+
 studentRecords.length+
 ' student records. Select a student from the dropdown.';
@@ -863,7 +850,7 @@ studentRecords.length+
 
 catch(e){
 
-$('databaseStatus').textContent =
+$('databaseStatus').textContent=
 'Import failed: '+e.message;
 
 }
@@ -885,21 +872,18 @@ $('clearDatabaseBtn').addEventListener('click',async()=>{
 
 if(!confirm(
 'Delete the saved student database from this browser?'
-)){
-return;
-}
+))return;
 
 await clearStudentRecords();
 
-studentRecords = [];
+studentRecords=[];
 
 renderStudentOptions();
 
-$('className').value = '';
+$('className').value='';
+$('subject').value='';
 
-$('subject').value = '';
-
-$('databaseStatus').textContent =
+$('databaseStatus').textContent=
 'Saved student database cleared.';
 
 draw();
@@ -911,13 +895,13 @@ draw();
 
 try{
 
-studentRecords = await loadStudentRecords();
+studentRecords=await loadStudentRecords();
 
 renderStudentOptions();
 
 if(studentRecords.length){
 
-$('databaseStatus').textContent =
+$('databaseStatus').textContent=
 'Loaded '+studentRecords.length+
 ' saved student records from this browser. Select a student.';
 
@@ -927,7 +911,7 @@ $('databaseStatus').textContent =
 
 catch(e){
 
-$('databaseStatus').textContent =
+$('databaseStatus').textContent=
 'Could not load saved database: '+e.message;
 
 }
@@ -936,33 +920,31 @@ $('databaseStatus').textContent =
 
 
 /* =====================================
-   TEXT DRAWING FUNCTIONS
+   TEXT DRAWING
 ===================================== */
 
 function wrap(text,maxWidth,font){
 
-ctx.font = font;
+ctx.font=font;
 
-const words =
-String(text || '').split(/\s+/).filter(Boolean);
+const words=
+String(text||'').split(/\s+/).filter(Boolean);
 
-let lines = [];
-
-let line = '';
+let lines=[];
+let line='';
 
 for(const word of words){
 
-const test = line ? line+' '+word : word;
+const test=line?line+' '+word:word;
 
-if(ctx.measureText(test).width > maxWidth && line){
+if(ctx.measureText(test).width>maxWidth && line){
 
 lines.push(line);
-
-line = word;
+line=word;
 
 }else{
 
-line = test;
+line=test;
 
 }
 
@@ -980,15 +962,12 @@ text,x,y,maxWidth,font,lineHeight,maxLines,
 align='left',color='#173b54'
 ){
 
-ctx.fillStyle = color;
+ctx.fillStyle=color;
+ctx.font=font;
+ctx.textAlign=align;
+ctx.textBaseline='middle';
 
-ctx.font = font;
-
-ctx.textAlign = align;
-
-ctx.textBaseline = 'middle';
-
-const lines =
+const lines=
 wrap(text,maxWidth,font).slice(0,maxLines);
 
 lines.forEach((line,i)=>{
@@ -1008,23 +987,186 @@ return lines.length;
 
 
 /* =====================================
-   HOMEWORK VIDEO TEMPLATE
+   ANIMATED HOMEWORK SIGNAL
+===================================== */
+
+function drawSignal(status){
+
+if(!status)return;
+
+const now=performance.now();
+
+const t=(now-animationStart)/1000;
+
+let color;
+let label;
+let symbol;
+
+if(status==='done'){
+
+color='#20c66a';
+label='HOMEWORK DONE';
+symbol='tick';
+
+}else if(status==='notdone'){
+
+color='#ed3d42';
+label='HOMEWORK NOT DONE';
+symbol='cross';
+
+}else{
+
+color='#f2b72f';
+label='PARTIALLY COMPLETED';
+symbol='tick';
+
+}
+
+const cx=830;
+const cy=715;
+
+const pulse=1+0.08*Math.sin(t*4);
+
+const radius=32*pulse;
+
+const glow=0.45+0.35*Math.sin(t*4);
+
+
+/* OUTER SIGNAL GLOW */
+
+ctx.save();
+
+ctx.shadowColor=color;
+ctx.shadowBlur=25*glow;
+
+ctx.beginPath();
+
+ctx.arc(cx,cy,radius+7,0,Math.PI*2);
+
+ctx.fillStyle=color+'25';
+
+ctx.fill();
+
+ctx.restore();
+
+
+/* OUTER RING */
+
+ctx.save();
+
+ctx.beginPath();
+
+ctx.arc(cx,cy,radius,0,Math.PI*2);
+
+ctx.strokeStyle=color;
+
+ctx.lineWidth=7;
+
+ctx.stroke();
+
+
+/* INNER CIRCLE */
+
+ctx.beginPath();
+
+ctx.arc(cx,cy,radius-5,0,Math.PI*2);
+
+ctx.fillStyle=color+'25';
+
+ctx.fill();
+
+
+/* SYMBOL DRAWING ANIMATION */
+
+const progress=Math.min(1,Math.max(0,(t%2)/0.7));
+
+ctx.beginPath();
+
+ctx.strokeStyle=color;
+
+ctx.lineWidth=8;
+
+ctx.lineCap='round';
+
+ctx.lineJoin='round';
+
+if(symbol==='tick'){
+
+ctx.moveTo(cx-14,cy);
+
+ctx.lineTo(
+cx-14+14*progress,
+cy+14*progress
+);
+
+if(progress>0.5){
+
+ctx.moveTo(cx,cy+14);
+
+ctx.lineTo(
+cx+19*(progress-0.5)/0.5,
+cy-12*(progress-0.5)/0.5
+);
+
+}
+
+}else{
+
+ctx.moveTo(cx-13,cy-13);
+
+ctx.lineTo(
+cx-13+26*progress,
+cy-13+26*progress
+);
+
+ctx.moveTo(cx+13,cy-13);
+
+ctx.lineTo(
+cx+13-26*progress,
+cy-13+26*progress
+);
+
+}
+
+ctx.stroke();
+
+ctx.restore();
+
+
+/* SIGNAL LABEL */
+
+ctx.save();
+
+ctx.textAlign='center';
+ctx.textBaseline='middle';
+
+ctx.font='bold 21px Arial';
+
+ctx.fillStyle='#173b54';
+
+ctx.fillText(label,cx,770,245);
+
+ctx.restore();
+
+}
+
+
+/* =====================================
+   MAIN HOMEWORK VIDEO TEMPLATE
 ===================================== */
 
 function draw(){
 
-if(video.readyState >= 2){
+if(video.readyState>=2){
 
 ctx.drawImage(video,0,0,1080,1350);
 
 }else{
 
 ctx.fillStyle='#fff';
-
 ctx.fillRect(0,0,1080,1350);
 
 ctx.fillStyle='#123';
-
 ctx.font='bold 38px Arial';
 
 ctx.fillText(
@@ -1039,16 +1181,17 @@ ctx.fillText(
 /* STUDENT INFORMATION */
 
 ctx.textAlign='center';
-
 ctx.textBaseline='middle';
 
 ctx.fillStyle='#087f91';
-
 ctx.font='bold 25px Arial';
+
+const selected=
+studentRecords[Number(val('student'))];
 
 ctx.fillText(val('date'),165,455,220);
 
-ctx.fillText(val('student') ? studentRecords[Number(val('student'))]?.name || '' : '',435,455,255);
+ctx.fillText(selected?.name||'',435,455,255);
 
 ctx.fillText(val('className'),700,455,175);
 
@@ -1057,81 +1200,52 @@ ctx.fillText(val('subject'),940,455,205);
 
 /* PREVIOUS HOMEWORK STATUS */
 
-const status = val('previous');
-
-if(status){
-
-const cx = 830;
-
-const label =
-status==='done'
-?'HOMEWORK DONE'
-:status==='notdone'
-?'HOMEWORK NOT DONE'
-:'PARTIALLY COMPLETED';
-
-const tickColor =
-status==='done'
-?'#20a64a'
-:status==='notdone'
-?'#e53935'
-:'#e0a21b';
+drawSignal(val('previous'));
 
 
-drawText(
-label,
-cx,
-656,
-205,
-'bold 22px Arial',
-27,
-3,
-'center',
-'#173b54'
-);
+/* =====================================
+   TOPICS COVERED TODAY
+===================================== */
 
+const topics=val('topicsCovered');
 
-/* COLOURED TICK */
+if(topics){
 
 ctx.save();
 
-ctx.beginPath();
-
-ctx.moveTo(812,696);
-
-ctx.lineTo(825,709);
-
-ctx.lineTo(850,680);
-
-ctx.strokeStyle=tickColor;
-
-ctx.lineWidth=9;
-
-ctx.lineCap='round';
-
-ctx.lineJoin='round';
-
-ctx.stroke();
+drawText(
+topics,
+105,
+835,
+500,
+'bold 25px Arial',
+35,
+4,
+'left',
+'#173b54'
+);
 
 ctx.restore();
 
 }
 
 
-/* TODAY'S HOMEWORK */
+/* =====================================
+   TODAY'S TASK
+===================================== */
 
-const task = val('homework');
+const task=val('homework');
 
 if(task){
 
 drawText(
 task,
 105,
-920,
+1010,
 500,
-'bold 27px Arial',
-39,
-8,
+'bold 25px Arial',
+35,
+5,
 'left',
 '#173b54'
 );
@@ -1139,9 +1253,11 @@ task,
 }
 
 
-/* CLASS PERFORMANCE */
+/* =====================================
+   CLASS PERFORMANCE
+===================================== */
 
-const metrics = [
+const metrics=[
 
 [
 'Attention',
@@ -1164,25 +1280,23 @@ val('participationScore')
 ];
 
 
-const x = 690;
+const x=690;
 
-const barW = 300;
+const barW=300;
 
-const ys = [900,1035,1170];
+const ys=[900,1035,1170];
 
 
 metrics.forEach((m,i)=>{
 
-const y = ys[i];
+const y=ys[i];
 
-const score = Math.max(
+const score=Math.max(
 0,
 Math.min(100,Number(m[2])||0)
 );
 
-
 ctx.textAlign='left';
-
 ctx.textBaseline='middle';
 
 ctx.fillStyle='#173b54';
@@ -1217,11 +1331,9 @@ barW*score/100,
 );
 
 ctx.strokeStyle='#0796a8';
-
 ctx.lineWidth=2;
 
 ctx.strokeRect(x,y+48,barW,15);
-
 
 ctx.font='bold 17px Arial';
 
@@ -1272,14 +1384,14 @@ function previewLoop(){
 
 draw();
 
-animFrame = requestAnimationFrame(previewLoop);
+animFrame=requestAnimationFrame(previewLoop);
 
 }
 
 
 video.addEventListener('loadeddata',()=>{
 
-$('videoStatus').textContent =
+$('videoStatus').textContent=
 'Template loaded. Preview is ready.';
 
 draw();
@@ -1289,7 +1401,7 @@ draw();
 
 video.addEventListener('error',()=>{
 
-$('videoStatus').textContent =
+$('videoStatus').textContent=
 'Could not load template.mp4. Check your repository.';
 
 });
@@ -1301,16 +1413,16 @@ previewLoop();
 
 
 /* =====================================
-   VOICE INSTRUCTIONS
+   INSTRUCTION EXTRACTION
 ===================================== */
 
 function parseInstruction(){
 
-const t = val('transcript');
+const t=val('transcript');
 
 if(!t){
 
-$('speechStatus').textContent =
+$('speechStatus').textContent=
 'Please record or type an instruction first.';
 
 return;
@@ -1318,7 +1430,9 @@ return;
 }
 
 
-const dateMatch =
+/* DATE */
+
+const dateMatch=
 t.match(/(?:today is|date is)\s+([^,.]+)/i);
 
 if(dateMatch){
@@ -1328,9 +1442,10 @@ $('date').value=dateMatch[1].trim();
 }
 
 
-const nameMatch =
-t.match(/(?:homework for|for)\s+([A-Z][a-z]+(?:\s+[A-Z][a-z]+)?)/i);
+/* STUDENT NAME */
 
+const nameMatch=
+t.match(/(?:homework for|for)\s+([A-Z][a-z]+(?:\s+[A-Z][a-z]+)?)/i);
 
 if(nameMatch){
 
@@ -1351,7 +1466,9 @@ fillStudentDetails();
 }
 
 
-const classMatch =
+/* CLASS */
+
+const classMatch=
 t.match(/class\s*(?:number\s*)?([0-9]{1,2})/i);
 
 if(classMatch){
@@ -1360,6 +1477,8 @@ $('className').value=classMatch[1];
 
 }
 
+
+/* SUBJECT */
 
 const subjects=[
 'Mathematics',
@@ -1374,11 +1493,9 @@ const subjects=[
 'Computer'
 ];
 
-
 const found=subjects.find(
 s=>new RegExp('\\b'+s+'\\b','i').test(t)
 );
-
 
 if(found){
 
@@ -1387,11 +1504,9 @@ $('subject').value=found;
 }
 
 
-if(/homework\s+(?:is\s+)?done|completed/i.test(t)){
+/* PREVIOUS HOMEWORK STATUS */
 
-$('previous').value='done';
-
-}else if(/homework\s+(?:is\s+)?not done|not completed|incomplete/i.test(t)){
+if(/homework\s+(?:is\s+)?not done|not completed|incomplete/i.test(t)){
 
 $('previous').value='notdone';
 
@@ -1399,15 +1514,47 @@ $('previous').value='notdone';
 
 $('previous').value='partial';
 
+}else if(/homework\s+(?:is\s+)?done|completed/i.test(t)){
+
+$('previous').value='done';
+
 }
 
+
+/* TOPICS COVERED EXTRACTION */
+
+const topicsMatch=t.match(
+/topics covered(?: today)?\s*[:\-]\s*([\s\S]*?)(?=today'?s task|homework task|$)/i
+);
+
+if(topicsMatch){
+
+$('topicsCovered').value=topicsMatch[1].trim();
+
+}
+
+
+/* TODAY'S TASK EXTRACTION */
+
+const taskMatch=t.match(
+/(?:today'?s task|homework task)\s*[:\-]\s*([\s\S]*)/i
+);
+
+if(taskMatch){
+
+$('homework').value=taskMatch[1].trim();
+
+}
+
+
+/* FALLBACK TASK */
+
+else if(!topicsMatch){
 
 let hw=t
 .replace(/^(today is\s+[^,.]+[,.]?\s*)/i,'')
 .replace(/^(the\s+)?homework\s+for\s+/i,'')
-.replace(/^will be\s*/i,'')
 .trim();
-
 
 if(hw){
 
@@ -1415,9 +1562,11 @@ $('homework').value=hw;
 
 }
 
+}
 
-$('speechStatus').textContent =
-'Details extracted. Please review every field before generating.';
+
+$('speechStatus').textContent=
+'Details extracted successfully. Review and edit all fields before generating.';
 
 draw();
 
@@ -1428,11 +1577,11 @@ $('extractBtn').onclick=parseInstruction;
 
 
 /* =====================================
-   SPEECH RECOGNITION
+   IMPROVED SPEECH RECOGNITION
 ===================================== */
 
-const SpeechRecognition =
-window.SpeechRecognition ||
+const SpeechRecognition=
+window.SpeechRecognition||
 window.webkitSpeechRecognition;
 
 
@@ -1442,61 +1591,131 @@ recognition=new SpeechRecognition();
 
 recognition.lang='en-IN';
 
+/* Continuous listening */
+
 recognition.continuous=true;
 
 recognition.interimResults=true;
 
 
+/*
+Store results by their original index.
+This prevents repeatedly appending old
+speech recognition results.
+*/
+
 recognition.onresult=e=>{
 
-let text='';
+if(!speechSessionActive)return;
 
-for(let i=0;i<e.results.length;i++){
+for(let i=e.resultIndex;i<e.results.length;i++){
 
-text+=e.results[i][0].transcript+
-(e.results[i].isFinal?' ':' ');
+const result=e.results[i];
+
+speechSegments[i]={
+text:result[0].transcript,
+final:result.isFinal
+};
 
 }
 
-$('transcript').value=text;
+
+/* Rebuild text from unique result positions */
+
+const finalText=speechSegments
+.filter(s=>s&&s.final)
+.map(s=>s.text)
+.join(' ');
+
+const interimText=speechSegments
+.filter(s=>s&&!s.final)
+.map(s=>s.text)
+.join(' ');
+
+
+/* Update once instead of repeatedly appending */
+
+const combined=[finalText,interimText]
+.filter(Boolean)
+.join(' ')
+.trim();
+
+$('transcript').value=combined;
+
+$('speechStatus').textContent=
+'Listening… You can continue speaking or press Stop Recording.';
 
 };
 
+
+/* ERROR HANDLING */
 
 recognition.onerror=e=>{
 
-$('speechStatus').textContent =
+if(e.error==='no-speech'){
+
+$('speechStatus').textContent=
+'No speech detected. Please speak again.';
+
+}else if(e.error==='not-allowed'){
+
+$('speechStatus').textContent=
+'Microphone permission denied. Allow microphone access in your browser.';
+
+}else{
+
+$('speechStatus').textContent=
 'Speech recognition issue: '+e.error;
+
+}
 
 };
 
 
+/* STOP RECORDING */
+
 recognition.onend=()=>{
+
+speechSessionActive=false;
+
+isRecording=false;
 
 $('startBtn').disabled=false;
 
 $('stopBtn').disabled=true;
 
-$('speechStatus').textContent =
-'Recording stopped. Tap Extract details.';
+$('speechStatus').textContent=
+'Recording stopped. Your recognised text is ready for editing and extraction.';
 
 };
 
 }
 
 
+/* START RECORDING */
+
 $('startBtn').onclick=()=>{
 
 if(!recognition){
 
-$('speechStatus').textContent =
-'Speech recognition is not supported. Try Chrome.';
+$('speechStatus').textContent=
+'Speech recognition is not supported. Please try Chrome.';
 
 return;
 
 }
 
 try{
+
+if(isRecording)return;
+
+/* Reset old results */
+
+speechSegments=[];
+
+speechSessionActive=true;
+
+isRecording=true;
 
 $('transcript').value='';
 
@@ -1506,21 +1725,40 @@ $('startBtn').disabled=true;
 
 $('stopBtn').disabled=false;
 
-$('speechStatus').textContent='Listening… Speak clearly.';
+$('speechStatus').textContent=
+'Listening… Speak clearly.';
 
-}catch(e){
+}
 
-$('speechStatus').textContent =
-'Could not start microphone. Check permissions.';
+catch(e){
+
+isRecording=false;
+
+speechSessionActive=false;
+
+$('startBtn').disabled=false;
+
+$('stopBtn').disabled=true;
+
+$('speechStatus').textContent=
+'Could not start microphone. Check permissions and try again.';
 
 }
 
 };
 
 
+/* STOP RECORDING */
+
 $('stopBtn').onclick=()=>{
 
-if(recognition)recognition.stop();
+if(recognition&&isRecording){
+
+speechSessionActive=false;
+
+recognition.stop();
+
+}
 
 };
 
@@ -1537,6 +1775,7 @@ $('previewBtn').onclick=draw;
 'className',
 'subject',
 'previous',
+'topicsCovered',
 'homework',
 'attentionNote',
 'attentionScore',
@@ -1549,6 +1788,8 @@ $('previewBtn').onclick=draw;
 
 $(id).addEventListener('input',draw);
 
+$(id).addEventListener('change',draw);
+
 });
 
 
@@ -1560,7 +1801,7 @@ $('generateBtn').onclick=async()=>{
 
 if(!video.videoWidth){
 
-$('videoStatus').textContent =
+$('videoStatus').textContent=
 'Template is not loaded. Confirm template.mp4 is beside index.html.';
 
 return;
@@ -1568,9 +1809,9 @@ return;
 }
 
 
-if(!canvas.captureStream || !window.MediaRecorder){
+if(!canvas.captureStream||!window.MediaRecorder){
 
-$('videoStatus').textContent =
+$('videoStatus').textContent=
 'Video recording is not supported. Try Chrome.';
 
 return;
@@ -1580,9 +1821,11 @@ return;
 
 $('generateBtn').disabled=true;
 
-$('videoStatus').textContent =
-'Generating a 10-second animated homework video…';
+$('videoStatus').textContent=
+'Generating your animated homework video…';
 
+
+try{
 
 video.currentTime=0;
 
@@ -1595,8 +1838,7 @@ const stream=canvas.captureStream(30);
 
 const chunks=[];
 
-
-const mime =
+const mime=
 MediaRecorder.isTypeSupported('video/webm;codecs=vp9')
 ?'video/webm;codecs=vp9'
 :'video/webm';
@@ -1609,11 +1851,25 @@ mimeType:mime
 
 rec.ondataavailable=e=>{
 
-if(e.data.size){
+if(e.data&&e.data.size){
 
 chunks.push(e.data);
 
 }
+
+};
+
+
+rec.onerror=()=>{
+
+$('videoStatus').textContent=
+'Video generation failed. Please try again.';
+
+$('generateBtn').disabled=false;
+
+stream.getTracks().forEach(t=>t.stop());
+
+video.pause();
 
 };
 
@@ -1634,8 +1890,8 @@ $('resultVideo').style.display='block';
 $('downloadBtn').disabled=false;
 
 
-$('videoStatus').textContent =
-'Video created successfully. Save Video downloads WebM format.';
+$('videoStatus').textContent=
+'Your animated video has been created successfully. Save Video to download.';
 
 
 $('generateBtn').disabled=false;
@@ -1649,7 +1905,31 @@ video.pause();
 
 rec.start();
 
-setTimeout(()=>rec.stop(),10000);
+
+/* Record 10 seconds */
+
+setTimeout(()=>{
+
+if(rec.state==='recording'){
+
+rec.stop();
+
+}
+
+},10000);
+
+}
+
+catch(e){
+
+$('videoStatus').textContent=
+'Could not generate video: '+e.message;
+
+$('generateBtn').disabled=false;
+
+video.pause();
+
+}
 
 };
 
@@ -1664,12 +1944,14 @@ if(!recordedBlob)return;
 
 const a=document.createElement('a');
 
+const selected=
+studentRecords[Number(val('student'))];
+
 a.href=URL.createObjectURL(recordedBlob);
 
-const selected=studentRecords[Number(val('student'))];
-
 a.download='Wonder-Classes-'+
-(selected?.name||'Homework').replace(/[^a-z0-9_-]/gi,'_')+
+(selected?.name||'Homework')
+.replace(/[^a-z0-9_-]/gi,'_')+
 '.webm';
 
 a.click();
