@@ -2,1265 +2,919 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width,initial-scale=1">
 
-<title>Wonder Classes | Homework Assistant</title>
+<title>Wonder Classes | Homework Video Maker</title>
 
 <script src="https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js"></script>
 
 <style>
-
-:root {
-    --navy: #102d50;
-    --teal: #0796a8;
-    --green: #18ad64;
-    --red: #e74747;
-    --yellow: #d9a900;
+:root{
+--navy:#102d50;
+--teal:#0796a8;
+--gold:#c18a25;
+--ink:#173b54;
+--green:#19b765;
+--red:#ed4545;
+--yellow:#f4c400;
 }
 
-* {
-    box-sizing: border-box;
+*{box-sizing:border-box}
+
+body{
+margin:0;
+background:#eef2f6;
+color:var(--ink);
+font-family:Arial,sans-serif
 }
 
-body {
-    margin: 0;
-    padding: 18px;
-    background: #edf2f7;
-    font-family: Arial, sans-serif;
-    color: var(--navy);
+.app{
+max-width:1200px;
+margin:20px auto;
+padding:16px;
+display:grid;
+grid-template-columns:340px minmax(0,1fr);
+gap:18px
 }
 
-.app {
-    max-width: 1450px;
-    margin: auto;
-    display: grid;
-    grid-template-columns: 330px minmax(0, 1fr);
-    gap: 22px;
-    align-items: start;
+.controls{
+background:#fff;
+border-radius:16px;
+padding:18px;
+box-shadow:0 5px 22px #102d5018;
+max-height:calc(100vh - 40px);
+overflow:auto
 }
 
-/* CONTROL PANEL */
-
-.controls {
-    background: white;
-    padding: 20px;
-    border-radius: 15px;
-    box-shadow: 0 5px 25px #102d5015;
+h1{
+font-size:21px;
+margin:0 0 14px;
+color:var(--navy)
 }
 
-.controls h1 {
-    font-size: 21px;
-    margin-top: 0;
+h2{
+font-size:15px;
+color:var(--teal);
+margin:18px 0 8px;
+border-bottom:1px solid #e5edf1;
+padding-bottom:6px
 }
 
-.controls h2 {
-    font-size: 15px;
-    color: var(--teal);
-    margin-top: 22px;
-    padding-bottom: 8px;
-    border-bottom: 1px solid #e4edf1;
+label{
+display:block;
+font-size:12px;
+font-weight:700;
+margin:10px 0 5px
 }
 
-label {
-    display: block;
-    font-size: 12px;
-    font-weight: bold;
-    margin: 12px 0 5px;
+input,select,textarea,button{font:inherit}
+
+input,select,textarea{
+width:100%;
+padding:9px 10px;
+border:1px solid #d6e0e8;
+border-radius:8px;
+background:#fff;
+color:#18364c;
+font-size:13px
 }
 
-input, select, textarea {
-    width: 100%;
-    padding: 10px;
-    border: 1px solid #dce4eb;
-    border-radius: 8px;
-    font-size: 13px;
-    background: white;
-    color: #173b54;
+textarea{
+resize:vertical;
+min-height:65px
 }
 
-textarea {
-    min-height: 115px;
-    resize: vertical;
-    line-height: 1.5;
-    font-family: Arial, sans-serif;
+button{
+border:0;
+border-radius:9px;
+padding:11px 13px;
+font-weight:700;
+cursor:pointer
 }
 
-.row {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 10px;
+.primary{
+background:var(--navy);
+color:#fff;
+width:100%;
+margin-top:12px
 }
 
-button {
-    width: 100%;
-    padding: 12px;
-    margin-top: 12px;
-    border: none;
-    border-radius: 8px;
-    cursor: pointer;
-    font-weight: bold;
+.secondary{
+background:#e9f7f8;
+color:#087d8b;
+width:100%;
+margin-top:8px
 }
 
-.primary {
-    background: var(--navy);
-    color: white;
+.hint{
+font-size:11px;
+color:#64798a;
+line-height:1.45
 }
 
-.secondary {
-    background: #e5f6f7;
-    color: var(--teal);
+.row{
+display:grid;
+grid-template-columns:1fr 1fr;
+gap:8px
 }
 
-.help {
-    font-size: 11px;
-    line-height: 1.5;
-    color: #70818d;
+.preview-wrap{min-width:0}
+
+.preview-title{
+font-size:13px;
+color:#526a7c;
+margin:0 0 8px
 }
 
-/* PREVIEW */
-
-.preview {
-    width: 100%;
-    min-width: 0;
+.stage-shell{
+width:100%;
+max-width:810px;
+margin:auto;
+box-shadow:0 8px 30px #102d5020;
+background:#fff
 }
 
-.preview h3 {
-    font-size: 13px;
-    color: #526b7b;
+.stage{
+position:relative;
+width:100%;
+aspect-ratio:4/5;
+overflow:hidden;
+background:#fff
 }
 
-.stage {
-    width: 100%;
-    max-width: 810px;
-    margin: auto;
-
-    aspect-ratio: 1080 / 1350;
-
-    position: relative;
-    overflow: hidden;
-
-    background: white;
-
-    box-shadow: 0 8px 30px #102d5020;
-
-    container-type: inline-size;
+.bg-video,.bg-image{
+position:absolute;
+inset:0;
+width:100%;
+height:100%;
+object-fit:fill;
+z-index:0
 }
 
-/* ORIGINAL WONDER CLASSES VIDEO */
-
-.template-video {
-    position: absolute;
-    inset: 0;
-
-    width: 100%;
-    height: 100%;
-
-    object-fit: fill;
-
-    z-index: 1;
-    pointer-events: none;
+.overlay{
+position:absolute;
+z-index:2;
+font-family:Georgia,'Times New Roman',serif;
+color:#101820;
+font-weight:700;
+text-align:center;
+overflow:hidden;
+overflow-wrap:anywhere
 }
 
-/* COMMON OVERLAY */
+/* TOP INFORMATION FIELDS */
 
-.overlay {
-    position: absolute;
-    z-index: 3;
-
-    overflow: hidden;
-    overflow-wrap: anywhere;
+.date{
+left:4.5%;
+top:23.1%;
+width:20%;
+height:7.8%;
+display:flex;
+align-items:center;
+justify-content:center;
+font-size:clamp(9px,1.45vw,17px);
+color:#123b55
 }
 
-/* STUDENT INFORMATION */
-
-.info {
-    display: flex;
-    align-items: center;
-    justify-content: center;
-
-    text-align: center;
-
-    font-family: Georgia, serif;
-    font-weight: bold;
-
-    color: #173b54;
-
-    font-size: 1.35cqw;
-
-    white-space: pre-wrap;
+.student{
+left:27.2%;
+top:23.1%;
+width:24%;
+height:7.8%;
+display:flex;
+align-items:center;
+justify-content:center;
+font-size:clamp(9px,1.45vw,17px);
+color:#123b55
 }
 
-.date {
-    left: 3.5%;
-    top: 31.5%;
-    width: 23%;
-    height: 5%;
+.class{
+left:53%;
+top:23.1%;
+width:20%;
+height:7.8%;
+display:flex;
+align-items:center;
+justify-content:center;
+font-size:clamp(9px,1.45vw,17px);
+color:#123b55
 }
 
-.student {
-    left: 28%;
-    top: 31.5%;
-    width: 24.5%;
-    height: 5%;
+.subject{
+left:75%;
+top:23.1%;
+width:20%;
+height:7.8%;
+display:flex;
+align-items:center;
+justify-content:center;
+font-size:clamp(9px,1.45vw,17px);
+color:#123b55
 }
 
-.class {
-    left: 54.5%;
-    top: 31.5%;
-    width: 22%;
-    height: 5%;
+/* HOMEWORK STATUS */
+
+.status-title{
+left:31%;
+top:36.5%;
+width:27%;
+height:9%;
+display:flex;
+align-items:center;
+justify-content:center;
+font-size:clamp(11px,1.65vw,19px);
+line-height:1.2;
+color:#071f2a
 }
 
-.subject {
-    left: 77.5%;
-    top: 31.5%;
-    width: 20%;
-    height: 5%;
+.board-content{
+left:67.5%;
+top:37.4%;
+width:17.8%;
+height:8.7%;
+display:flex;
+align-items:center;
+justify-content:center;
+gap:4%;
+font-family:Arial,sans-serif
 }
 
-/* ==================================
-   PREVIOUS HOMEWORK STATUS
-   COMPLETE CONTENT INSIDE WHITEBOARD
-================================== */
-
-.status-board {
-
-    left: 68%;
-    top: 45.3%;
-
-    width: 17.3%;
-    height: 7.4%;
-
-    display: flex;
-    flex-direction: column;
-
-    align-items: stretch;
-    justify-content: center;
-
-    gap: 2px;
-
-    padding: 3px 5px;
-
-    background: transparent;
-
-    overflow: hidden;
+.status-item{
+width:29%;
+display:flex;
+flex-direction:column;
+align-items:center;
+justify-content:center;
+gap:3px;
+font-size:clamp(6px,.8vw,10px);
+line-height:1.05;
+color:#203b4d
 }
 
-/* INDIVIDUAL STATUS ROW */
-
-.status-item {
-
-    width: 100%;
-    min-height: 0;
-    flex: 1;
-
-    display: flex;
-    align-items: center;
-    justify-content: flex-start;
-
-    gap: 5px;
-
-    font-family: Arial, sans-serif;
-
-    font-size: 1.05cqw;
-
-    font-weight: bold;
-
-    line-height: 1.1;
-
-    white-space: nowrap;
+.status-item svg{
+width:clamp(23px,3.2vw,39px);
+height:clamp(23px,3.2vw,39px);
+overflow:visible
 }
 
-/* GRAPHIC */
+.status-item.active{font-weight:800}
 
-.status-item svg {
-
-    width: 2.2cqw;
-    height: 2.2cqw;
-
-    flex-shrink: 0;
-
-    overflow: visible;
+.status-item.active .ring{
+animation:ringPulse 1.8s ease-in-out infinite;
+transform-origin:center
 }
 
-/* CIRCLE */
-
-.status-item .ring {
-
-    fill: none;
-
-    stroke: currentColor;
-
-    stroke-width: 3;
+.status-item.active .draw{
+stroke-dasharray:70;
+stroke-dashoffset:70;
+animation:drawMark .65s ease-out forwards
 }
 
-/* DRAWING ANIMATION */
-
-.status-item .mark {
-
-    fill: none;
-
-    stroke: currentColor;
-
-    stroke-width: 5;
-
-    stroke-linecap: round;
-    stroke-linejoin: round;
-
-    stroke-dasharray: 65;
-    stroke-dashoffset: 65;
+.status-item .ring{
+fill:none;
+stroke:currentColor;
+stroke-width:3
 }
 
-/* STATUS COLOURS */
-
-.done {
-    color: var(--green);
+.status-item .draw{
+fill:none;
+stroke:currentColor;
+stroke-width:5;
+stroke-linecap:round;
+stroke-linejoin:round
 }
 
-.partial {
-    color: var(--yellow);
+.status-item.done{color:var(--green)}
+.status-item.pending{color:var(--red)}
+.status-item.partial{color:#c18a00}
+
+@keyframes drawMark{
+to{stroke-dashoffset:0}
 }
 
-.pending {
-    color: var(--red);
+@keyframes ringPulse{
+0%,100%{transform:scale(1);opacity:1}
+50%{transform:scale(1.08);opacity:.72}
 }
 
-/* SELECTED STATUS */
+/* HOMEWORK TASKS */
 
-.status-item.active .mark {
-
-    animation: drawStatus .7s ease forwards;
-
+.task-heading{
+left:9.5%;
+top:51.8%;
+width:48%;
+height:5.8%;
+display:flex;
+align-items:center;
+justify-content:center;
+font-size:clamp(10px,1.55vw,18px);
+color:#071f2a
 }
 
-.status-item.active .ring {
-
-    animation: pulseRing 1.5s infinite;
-
+.topics-heading{
+left:9.5%;
+top:58.1%;
+width:47%;
+height:3.1%;
+text-align:left;
+font:700 clamp(8px,1.15vw,14px) Arial,sans-serif;
+color:#087f91
 }
 
-.status-item.active {
-
-    font-weight: 900;
-
+.topics-text{
+left:9.5%;
+top:61.1%;
+width:47%;
+height:8.8%;
+text-align:left;
+font:clamp(8px,1.15vw,14px)/1.35 Arial,sans-serif;
+color:#173b54;
+white-space:pre-wrap
 }
 
-/* ANIMATIONS */
-
-@keyframes drawStatus {
-
-    to {
-        stroke-dashoffset: 0;
-    }
-
+.homework-heading{
+left:9.5%;
+top:70.2%;
+width:47%;
+height:3.1%;
+text-align:left;
+font:700 clamp(8px,1.15vw,14px) Arial,sans-serif;
+color:#087f91
 }
 
-@keyframes pulseRing {
-
-    50% {
-        opacity: .55;
-    }
-
+.homework-text{
+left:9.5%;
+top:73.2%;
+width:47%;
+height:15.8%;
+text-align:left;
+font:clamp(8px,1.15vw,14px)/1.35 Arial,sans-serif;
+color:#173b54;
+white-space:pre-wrap
 }
 
-/* ==================================
-   TODAY'S HOMEWORK TASKS
-================================== */
+/* CLASS PERFORMANCE */
 
-.homework-content {
-
-    left: 10%;
-    top: 67.2%;
-
-    width: 46.5%;
-    height: 27.5%;
-
-    display: flex;
-    flex-direction: column;
-
-    justify-content: flex-start;
-
-    gap: 10px;
-
-    overflow: hidden;
-
+.performance-heading{
+left:63%;
+top:51.8%;
+width:31%;
+height:5.8%;
+display:flex;
+align-items:center;
+justify-content:center;
+font-size:clamp(10px,1.45vw,17px);
+color:#173b54
 }
 
-/* EACH SECTION */
-
-.homework-block {
-
-    flex: 1;
-    min-height: 0;
-
-    display: flex;
-    flex-direction: column;
-
-    overflow: hidden;
-
+.performance-list{
+left:64%;
+top:59%;
+width:29%;
+height:26%;
+display:flex;
+flex-direction:column;
+gap:5%;
+font:700 clamp(8px,1.05vw,13px) Arial,sans-serif;
+color:#173b54;
+text-align:left
 }
 
-/* SECTION HEADINGS */
-
-.homework-block h4 {
-
-    margin: 0 0 7px;
-
-    padding-bottom: 5px;
-
-    border-bottom: 1px solid #78cbd4;
-
-    font-family: Arial, sans-serif;
-
-    font-size: 1.25cqw;
-
-    font-weight: 800;
-
-    color: #087f91;
-
-    text-align: left;
-
-    flex-shrink: 0;
-
+.perf-row{
+display:flex;
+align-items:center;
+justify-content:space-between;
+gap:5px;
+border-bottom:1px solid #83d7df;
+padding-bottom:3px
 }
 
-/* PARAGRAPH CONTENT */
-
-.homework-text {
-
-    width: 100%;
-
-    flex: 1;
-    min-height: 0;
-
-    overflow: auto;
-
-    font-family: Arial, sans-serif;
-
-    font-size: 1.3cqw;
-
-    line-height: 1.45;
-
-    font-weight: normal;
-
-    color: #173b54;
-
-    text-align: left;
-
-    white-space: pre-wrap;
-
-    overflow-wrap: anywhere;
-
-    scrollbar-width: none;
-
+.perf-value{
+font-weight:800;
+color:#087f91;
+text-align:right
 }
 
-.homework-text::-webkit-scrollbar {
-    display: none;
+/* PARENT NOTE */
+
+.parent-note{
+left:7%;
+top:90.8%;
+width:88%;
+height:6%;
+display:flex;
+align-items:center;
+justify-content:center;
+text-align:center;
+font:italic 700 clamp(8px,1.15vw,14px) Georgia,serif;
+color:#111
 }
 
-/* DIVIDER BETWEEN SECTIONS */
+.recording{outline:4px solid #e5b84c}
 
-.homework-block:first-child {
-
-    border-bottom: 1px solid #9edce2;
-
-    padding-bottom: 8px;
-
+@media(max-width:800px){
+.app{
+grid-template-columns:1fr;
+margin:0;
+padding:10px
 }
 
-/* ==================================
-   CLASS PERFORMANCE
-================================== */
-
-.performance-content {
-
-    left: 63%;
-    top: 66.5%;
-
-    width: 32%;
-    height: 27.5%;
-
-    display: flex;
-    flex-direction: column;
-
-    justify-content: flex-start;
-
-    gap: 12px;
-
-    padding: 5px 8px;
-
-    overflow: hidden;
-
+.controls{max-height:none}
+.preview-wrap{grid-row:1}
+.preview-title{display:none}
 }
-
-/* PERFORMANCE ROW */
-
-.performance-row {
-
-    width: 100%;
-
-    display: flex;
-
-    justify-content: space-between;
-    align-items: center;
-
-    gap: 5px;
-
-    padding: 8px 2px;
-
-    border-bottom: 1px solid #86d2dc;
-
-    font-family: Arial, sans-serif;
-
-    font-size: 1.15cqw;
-
-    font-weight: bold;
-
-    color: #173b54;
-
-}
-
-/* PERFORMANCE RESULT */
-
-.performance-value {
-
-    text-align: right;
-
-    color: #087f91;
-
-    font-weight: 800;
-
-}
-
-/* PARENT NOTE IS ALREADY PART OF ORIGINAL VIDEO */
-
-/* RESPONSIVE */
-
-@media(max-width: 850px) {
-
-    body {
-        padding: 10px;
-    }
-
-    .app {
-        grid-template-columns: 1fr;
-    }
-
-    .preview {
-        grid-row: 1;
-    }
-
-    .controls {
-        grid-row: 2;
-    }
-
-}
-
 </style>
 </head>
 
 <body>
 
-<div class="app">
-
-<!-- ==================================
-     CONTROL PANEL
-================================== -->
+<main class="app">
 
 <section class="controls">
 
-<h1>Wonder Classes</h1>
+<h1>Wonder Classes — Homework Video Maker</h1>
 
-<p class="help">
-AI Homework Assistant
+<p class="hint">
+Upload the approved centred Wonder Classes MP4 template,
+then enter the student details.
 </p>
 
-<!-- EXCEL DATABASE -->
+<label>Template video (MP4)</label>
+<input id="videoFile" type="file" accept="video/mp4,video/*">
 
-<label>Upload Student Excel Sheet</label>
+<label>Student Excel file (.xlsx)</label>
+<input id="excelFile" type="file" accept=".xlsx,.xls">
 
-<input
-    type="file"
-    id="excelFile"
-    accept=".xlsx,.xls"
->
-
-<label>Select Student</label>
-
+<label>Select student</label>
 <select id="studentSelect">
-
-<option value="">Select Student</option>
-
+<option value="">Upload Excel or enter details manually</option>
 </select>
-
-<!-- STUDENT DETAILS -->
 
 <div class="row">
 
 <div>
-
 <label>Date</label>
-
-<input
-    type="text"
-    id="date"
-    value="28 November 2026"
->
-
+<input id="date" placeholder="Enter date">
 </div>
 
 <div>
-
 <label>Class</label>
-
-<input
-    type="text"
-    id="classInput"
-    placeholder="Class 8"
->
-
+<input id="classInput" placeholder="Enter class">
 </div>
 
 </div>
 
-<label>Student Name</label>
-
-<input
-    type="text"
-    id="studentName"
-    placeholder="Student Name"
->
+<label>Student name</label>
+<input id="studentName" placeholder="Enter student name">
 
 <label>Subject</label>
-
-<input
-    type="text"
-    id="subject"
-    placeholder="Science"
->
-
-<!-- HOMEWORK STATUS -->
+<input id="subject" placeholder="Enter subject">
 
 <h2>Previous Homework Status</h2>
 
-<label>Select Status</label>
+<label>Status</label>
 
 <select id="status">
-
-<option value="done">
-Completed
-</option>
-
-<option value="partial">
-Partially Completed
-</option>
-
-<option value="pending">
-Not Completed
-</option>
-
+<option value="">Select homework status</option>
+<option value="done">Completed</option>
+<option value="partial">Partially completed</option>
+<option value="pending">Not completed</option>
 </select>
 
-<p class="help">
-
-The complete written statement and animated graphic
-will appear inside the wooden whiteboard.
-
+<p class="hint">
+The board displays the animated tick/cross indicator
+for the selected status.
 </p>
-
-<!-- TWO HOMEWORK SECTIONS -->
 
 <h2>Today's Homework Tasks</h2>
 
-<label>Topics Covered Today</label>
+<label>Topics covered today</label>
+<textarea id="topics"
+placeholder="Write the topics taught in today's class..."></textarea>
 
-<textarea
-    id="topics"
-    placeholder="Write the topics covered in today's class...
-
-Press Enter to move to the next line.
-You can write multiple paragraphs."
-></textarea>
-
-<label>Today's Task</label>
-
-<textarea
-    id="homework"
-    placeholder="Write today's homework...
-
-Press Enter to move to the next line.
-You can write multiple paragraphs."
-></textarea>
-
-<p class="help">
-
-Both sections are independent. You can edit,
-add new lines and create multiple paragraphs.
-
-</p>
-
-<!-- CLASS PERFORMANCE -->
+<label>Today's homework task</label>
+<textarea id="homework"
+placeholder="Write the work students must complete..."></textarea>
 
 <h2>Class Performance</h2>
 
+<div class="row">
+
+<div>
 <label>Understanding</label>
-
 <select id="understanding">
-
+<option value="">Select rating</option>
 <option>Excellent</option>
 <option>Good</option>
-<option>Satisfactory</option>
-<option>Needs Improvement</option>
-
+<option>Needs Practice</option>
 </select>
+</div>
 
+<div>
 <label>Participation</label>
-
 <select id="participation">
-
+<option value="">Select rating</option>
 <option>Excellent</option>
 <option>Good</option>
-<option>Satisfactory</option>
-<option>Needs Improvement</option>
-
+<option>Needs Practice</option>
 </select>
+</div>
 
+<div>
 <label>Accuracy</label>
-
 <select id="accuracy">
-
+<option value="">Select rating</option>
 <option>Excellent</option>
 <option>Good</option>
-<option>Satisfactory</option>
-<option>Needs Improvement</option>
-
+<option>Needs Practice</option>
 </select>
+</div>
 
+<div>
 <label>Classwork</label>
-
 <select id="classwork">
-
+<option value="">Select rating</option>
 <option>Excellent</option>
 <option>Good</option>
-<option>Satisfactory</option>
-<option>Needs Improvement</option>
-
+<option>Needs Practice</option>
 </select>
+</div>
 
-<button
-    class="primary"
-    onclick="updatePreview()"
->
+</div>
 
+<h2>Parent's Note</h2>
+
+<textarea id="note"
+placeholder="Write a note for the parent..."></textarea>
+
+<button class="primary" id="updateBtn">
 Update Preview
-
 </button>
 
-<button
-    class="secondary"
-    onclick="playVideo()"
->
-
+<button class="secondary" id="playBtn">
 Play Template
-
 </button>
 
-<p class="help" id="message"></p>
+<button class="secondary" id="recordBtn">
+Record Video
+</button>
+
+<p class="hint" id="message">
+For best alignment, use the original portrait template video (1080 × 1350).
+</p>
 
 </section>
 
+<section class="preview-wrap">
 
-<!-- ==================================
-     LIVE VIDEO PREVIEW
-================================== -->
+<p class="preview-title">
+LIVE VIDEO TEMPLATE PREVIEW — 4:5 PORTRAIT
+</p>
 
-<section class="preview">
+<div class="stage-shell">
 
-<h3>LIVE HOMEWORK VIDEO PREVIEW</h3>
+<div class="stage" id="stage">
 
-<div class="stage">
+<video class="bg-video" id="bgVideo"
+muted loop playsinline></video>
 
-<!-- ORIGINAL FIXED VIDEO -->
+<div class="overlay date" id="outDate"></div>
+<div class="overlay student" id="outStudent"></div>
+<div class="overlay class" id="outClass"></div>
+<div class="overlay subject" id="outSubject"></div>
 
-<video
-    class="template-video"
-    id="templateVideo"
-    src="109095.mp4"
-    autoplay
-    muted
-    loop
-    playsinline
->
-</video>
+<div class="overlay status-title">
+PREVIOUS<br>HOMEWORK<br>STATUS
+</div>
 
-
-<!-- STUDENT INFORMATION -->
-
-<div
-    class="overlay info date"
-    id="outDate"
-></div>
-
-<div
-    class="overlay info student"
-    id="outStudent"
-></div>
-
-<div
-    class="overlay info class"
-    id="outClass"
-></div>
-
-<div
-    class="overlay info subject"
-    id="outSubject"
-></div>
-
-
-<!-- ==================================
-     COMPLETE STATUS INSIDE WHITEBOARD
-================================== -->
-
-<div class="overlay status-board">
-
-<!-- COMPLETED -->
+<div class="overlay board-content" id="statusGraphics">
 
 <div class="status-item done">
 
 <svg viewBox="0 0 48 48">
-
-<circle
-    class="ring"
-    cx="24"
-    cy="24"
-    r="20"
-></circle>
-
-<path
-    class="mark"
-    d="M12 24 L21 33 L37 15"
-></path>
-
+<circle class="ring" cx="24" cy="24" r="20"/>
+<path class="draw" d="M12 24 L21 33 L37 15"/>
 </svg>
 
-<span>Homework Completed</span>
-
+<span>DONE</span>
 </div>
-
-
-<!-- PARTIALLY COMPLETED -->
-
-<div class="status-item partial">
-
-<svg viewBox="0 0 48 48">
-
-<circle
-    class="ring"
-    cx="24"
-    cy="24"
-    r="20"
-></circle>
-
-<path
-    class="mark"
-    d="M12 24 L21 33 L37 15"
-></path>
-
-</svg>
-
-<span>Partially Completed</span>
-
-</div>
-
-
-<!-- NOT COMPLETED -->
 
 <div class="status-item pending">
 
 <svg viewBox="0 0 48 48">
-
-<circle
-    class="ring"
-    cx="24"
-    cy="24"
-    r="20"
-></circle>
-
-<path
-    class="mark"
-    d="M15 15 L33 33 M33 15 L15 33"
-></path>
-
+<circle class="ring" cx="24" cy="24" r="20"/>
+<path class="draw" d="M15 15 L33 33 M33 15 L15 33"/>
 </svg>
 
-<span>Homework Not Completed</span>
+<span>NOT DONE</span>
+</div>
 
+<div class="status-item partial">
+
+<svg viewBox="0 0 48 48">
+<circle class="ring" cx="24" cy="24" r="20"/>
+<path class="draw" d="M12 24 L21 33 L37 15"/>
+</svg>
+
+<span>PARTIAL</span>
 </div>
 
 </div>
 
-
-<!-- ==================================
-     HOMEWORK SECTION
-================================== -->
-
-<div class="overlay homework-content">
-
-
-<!-- TOPICS COVERED TODAY -->
-
-<div class="homework-block">
-
-<h4>TOPICS COVERED TODAY</h4>
-
-<div
-    class="homework-text"
-    id="outTopics"
-></div>
-
+<div class="overlay task-heading">
+TODAY'S HOMEWORK TASKS
 </div>
 
-
-<!-- TODAY'S TASK -->
-
-<div class="homework-block">
-
-<h4>TODAY'S TASK</h4>
-
-<div
-    class="homework-text"
-    id="outHomework"
-></div>
-
+<div class="overlay topics-heading">
+TOPICS COVERED TODAY
 </div>
 
+<div class="overlay topics-text" id="outTopics"></div>
+
+<div class="overlay homework-heading">
+TODAY'S TASK
 </div>
 
+<div class="overlay homework-text" id="outHomework"></div>
 
-<!-- ==================================
-     CLASS PERFORMANCE
-================================== -->
+<div class="overlay performance-heading">
+CLASS PERFORMANCE
+</div>
 
-<div class="overlay performance-content">
+<div class="overlay performance-list">
 
-<div class="performance-row">
-
+<div class="perf-row">
 <span>Understanding</span>
-
-<span
-    class="performance-value"
-    id="outUnderstanding"
-></span>
-
+<span class="perf-value" id="outUnderstanding"></span>
 </div>
 
-
-<div class="performance-row">
-
+<div class="perf-row">
 <span>Participation</span>
-
-<span
-    class="performance-value"
-    id="outParticipation"
-></span>
-
+<span class="perf-value" id="outParticipation"></span>
 </div>
 
-
-<div class="performance-row">
-
+<div class="perf-row">
 <span>Accuracy</span>
-
-<span
-    class="performance-value"
-    id="outAccuracy"
-></span>
-
+<span class="perf-value" id="outAccuracy"></span>
 </div>
 
-
-<div class="performance-row">
-
+<div class="perf-row">
 <span>Classwork</span>
-
-<span
-    class="performance-value"
-    id="outClasswork"
-></span>
-
+<span class="perf-value" id="outClasswork"></span>
 </div>
 
 </div>
 
-</div>
+<div class="overlay parent-note" id="outNote"></div>
 
+</div>
+</div>
 </section>
-
-</div>
-
+</main>
 
 <script>
 
-/* ==================================
-   SHORTCUT
-================================== */
-
 const $ = id => document.getElementById(id);
 
+let students = [];
+let mediaRecorder;
+let recordedChunks = [];
 
-/* ==================================
-   LIVE PREVIEW
-================================== */
+/* UPDATE PREVIEW */
 
-function updatePreview() {
+function update(){
 
-    /* STUDENT INFORMATION */
+$('outDate').textContent = $('date').value;
+$('outStudent').textContent = $('studentName').value;
+$('outClass').textContent = $('classInput').value;
+$('outSubject').textContent = $('subject').value;
 
-    $('outDate').textContent =
-        $('date').value;
+$('outTopics').textContent = $('topics').value;
+$('outHomework').textContent = $('homework').value;
 
-    $('outStudent').textContent =
-        $('studentName').value;
+$('outNote').textContent =
+$('note').value.trim() ? '📌 ' + $('note').value : '';
 
-    $('outClass').textContent =
-        $('classInput').value;
+$('outUnderstanding').textContent = $('understanding').value;
+$('outParticipation').textContent = $('participation').value;
+$('outAccuracy').textContent = $('accuracy').value;
+$('outClasswork').textContent = $('classwork').value;
 
-    $('outSubject').textContent =
-        $('subject').value;
+const selected = $('status').value;
 
+document.querySelectorAll('.status-item').forEach(el=>{
+el.classList.remove('active');
+el.querySelector('.draw').style.animation='none';
+});
 
-    /* HOMEWORK PARAGRAPHS */
+if(selected){
 
-    $('outTopics').textContent =
-        $('topics').value;
+const active = document.querySelector('.status-item.'+selected);
 
-    $('outHomework').textContent =
-        $('homework').value;
-
-
-    /* CLASS PERFORMANCE */
-
-    $('outUnderstanding').textContent =
-        $('understanding').value;
-
-    $('outParticipation').textContent =
-        $('participation').value;
-
-    $('outAccuracy').textContent =
-        $('accuracy').value;
-
-    $('outClasswork').textContent =
-        $('classwork').value;
-
-
-    /* HOMEWORK STATUS */
-
-    const selected = $('status').value;
-
-    document.querySelectorAll('.status-item')
-    .forEach(item => {
-
-        item.classList.remove('active');
-
-        const mark = item.querySelector('.mark');
-
-        mark.style.animation = 'none';
-
-        void mark.getBoundingClientRect();
-
-        mark.style.animation = '';
-
-    });
-
-
-    const active = document.querySelector(
-        '.status-item.' + selected
-    );
-
-    if(active) {
-
-        active.classList.add('active');
-
-    }
+if(active){
+void active.offsetWidth;
+active.classList.add('active');
+active.querySelector('.draw').style.animation='';
+}
 
 }
 
+}
 
-/* ==================================
-   AUTOMATIC LIVE UPDATES
-================================== */
+/* LIVE UPDATES */
 
-document.querySelectorAll(
-    'input:not([type=file]), textarea, select'
-).forEach(element => {
+$('updateBtn').addEventListener('click',update);
 
-    element.addEventListener(
-        'input',
-        updatePreview
-    );
+document.querySelectorAll('input,textarea,select').forEach(el=>{
+el.addEventListener('input',update);
+});
 
-    element.addEventListener(
-        'change',
-        updatePreview
-    );
+/* LOAD TEMPLATE VIDEO */
+
+$('videoFile').addEventListener('change',e=>{
+
+const f=e.target.files[0];
+
+if(f){
+
+$('bgVideo').src=URL.createObjectURL(f);
+$('bgVideo').load();
+
+$('message').textContent=
+'Template loaded. Click Play Template to preview the motion.';
+
+}
 
 });
 
+/* PLAY TEMPLATE */
 
-/* ==================================
-   VIDEO PLAYBACK
-================================== */
+$('playBtn').addEventListener('click',async()=>{
 
-function playVideo() {
+update();
 
-    const video = $('templateVideo');
+try{
+await $('bgVideo').play();
+}
+catch(e){
+$('message').textContent=
+'Please select your MP4 template first.';
+}
 
-    video.play().catch(() => {
+});
 
-        $('message').textContent =
-            'Please check that 109095.mp4 exists in your repository.';
+/* EXCEL UPLOAD */
 
-    });
+$('excelFile').addEventListener('change',async e=>{
+
+const f=e.target.files[0];
+
+if(!f)return;
+
+if(!window.XLSX){
+
+$('message').textContent=
+'Excel reader could not load. Check your internet connection.';
+
+return;
 
 }
 
+const data=await f.arrayBuffer();
 
-/* ==================================
-   EXCEL STUDENT DATABASE
-================================== */
+const wb=XLSX.read(data);
 
-let studentRecords = [];
-
-
-$('excelFile').addEventListener(
-    'change',
-    async function(event) {
-
-        const file = event.target.files[0];
-
-        if(!file) return;
-
-        if(!window.XLSX) {
-
-            $('message').textContent =
-                'Excel library could not load. Check your internet connection.';
-
-            return;
-
-        }
-
-        try {
-
-            const data = await file.arrayBuffer();
-
-            const workbook = XLSX.read(data);
-
-            const sheet =
-                workbook.Sheets[workbook.SheetNames[0]];
-
-            const rows = XLSX.utils.sheet_to_json(
-                sheet,
-                {defval: ''}
-            );
-
-
-            studentRecords = rows.map(row => ({
-
-                name:
-                    row['Student Name'] ||
-                    row['Name'] ||
-                    row['student name'] ||
-                    '',
-
-                cls:
-                    row['Class'] ||
-                    row['class'] ||
-                    '',
-
-                subject:
-                    row['Subject'] ||
-                    row['subject'] ||
-                    ''
-
-            })).filter(student => student.name);
-
-
-            const select = $('studentSelect');
-
-            select.innerHTML =
-                '<option value="">Select Student</option>';
-
-
-            studentRecords.forEach(
-                (student, index) => {
-
-                    const option =
-                        document.createElement('option');
-
-                    option.value = index;
-
-                    option.textContent =
-                        student.name;
-
-                    select.appendChild(option);
-
-                }
-            );
-
-
-            $('message').textContent =
-                studentRecords.length +
-                ' student records loaded successfully.';
-
-        }
-
-        catch(error) {
-
-            $('message').textContent =
-                'Unable to read Excel file. Please check its format.';
-
-        }
-
-    }
+const rows=XLSX.utils.sheet_to_json(
+wb.Sheets[wb.SheetNames[0]],
+{defval:''}
 );
 
+students=rows.map(r=>({
 
-/* ==================================
-   AUTOMATIC STUDENT INFORMATION
-================================== */
+name:r['Student Name']??r['Name']??r['student name']??'',
 
-$('studentSelect').addEventListener(
-    'change',
-    function() {
+cls:r['Class']??r['class']??'',
 
-        const index = this.value;
+subject:r['Subject']??r['subject']??''
 
-        if(index === '') return;
+})).filter(s=>s.name);
 
-        const student =
-            studentRecords[Number(index)];
+$('studentSelect').innerHTML=
+'<option value="">Select student</option>'+
+students.map((s,i)=>
+`<option value="${i}">${String(s.name).replace(/[<>&"']/g,'')}</option>`
+).join('');
 
-        $('studentName').value =
-            student.name;
+$('message').textContent=
+students.length+
+' student records loaded. Expected columns: Student Name, Class, Subject.';
 
-        $('classInput').value =
-            student.cls;
+});
 
-        $('subject').value =
-            student.subject;
+/* AUTO-FILL STUDENT DETAILS */
 
-        updatePreview();
+$('studentSelect').addEventListener('change',()=>{
 
-    }
-);
+const s=students[+$('studentSelect').value];
 
+if(!s)return;
 
-/* ==================================
-   INITIALISE
-================================== */
+$('studentName').value=s.name;
+$('classInput').value=s.cls;
+$('subject').value=s.subject;
 
-updatePreview();
+update();
+
+});
+
+/* RECORD VIDEO */
+
+$('recordBtn').addEventListener('click',async()=>{
+
+const video=$('bgVideo');
+
+if(!video.src){
+
+$('message').textContent=
+'Upload the MP4 template first.';
+
+return;
+
+}
+
+if(!video.paused){
+video.pause();
+}else{
+try{await video.play()}catch(e){}
+}
+
+if(mediaRecorder && mediaRecorder.state==='recording'){
+
+mediaRecorder.stop();
+return;
+
+}
+
+const stream=$('stage').captureStream(30);
+
+recordedChunks=[];
+
+try{
+
+mediaRecorder=new MediaRecorder(stream,{
+mimeType:'video/webm;codecs=vp9'
+});
+
+}catch(e){
+
+mediaRecorder=new MediaRecorder(stream);
+
+}
+
+mediaRecorder.ondataavailable=e=>{
+
+if(e.data.size){
+recordedChunks.push(e.data);
+}
+
+};
+
+mediaRecorder.onstop=()=>{
+
+const blob=new Blob(recordedChunks,{
+type:'video/webm'
+});
+
+const url=URL.createObjectURL(blob);
+
+const a=document.createElement('a');
+
+a.href=url;
+a.download='Wonder-Classes-Homework.webm';
+
+a.click();
+
+URL.revokeObjectURL(url);
+
+$('recordBtn').textContent='Record Video';
+
+$('message').textContent=
+'Recording saved as WebM. Convert to MP4 if required.';
+
+};
+
+mediaRecorder.start();
+
+$('recordBtn').textContent='Stop & Save Recording';
+
+$('message').textContent=
+'Recording preview now. Press Stop & Save Recording when finished.';
+
+});
+
+/* START WITH A COMPLETELY BLANK TEMPLATE */
+
+update();
 
 </script>
 
